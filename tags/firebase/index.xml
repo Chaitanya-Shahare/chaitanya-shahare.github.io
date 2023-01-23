@@ -14,6 +14,7 @@
       
       <guid>https://chaitanyashahare.com/projects/notes-app/</guid>
       <description> Deployed App: https://notesapp-3da0b.web.app/
+Source Code: https://github.com/Chaitanya-Shahare/notes-app
 Introduction It is a simple notes app, which lets you login, add, create and update notes and displays them in a beautiful UI.
 Technologies React Firebase Authentication Firestore Database Tailwind CSS Features Authentication Email &amp;amp; password Authentication Sign in with Google Forget password Logout Create, Read, Update, Display notes Color schemes Light mode Dark mode Simple &amp;amp; subtle UI </description>
     </item>
