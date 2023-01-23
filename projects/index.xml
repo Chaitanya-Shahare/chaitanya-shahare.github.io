@@ -6,34 +6,16 @@
     <description>Recent content in Projects on Chaitanya Shahare</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 22 Jan 2023 23:16:58 +0530</lastBuildDate><atom:link href="https://chaitanyashahare.com/projects/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 23 Jan 2023 10:16:46 +0530</lastBuildDate><atom:link href="https://chaitanyashahare.com/projects/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Todo</title>
-      <link>https://chaitanyashahare.com/projects/todo/</link>
-      <pubDate>Sun, 22 Jan 2023 23:16:58 +0530</pubDate>
+      <title>Notes App</title>
+      <link>https://chaitanyashahare.com/projects/notes-app/</link>
+      <pubDate>Mon, 23 Jan 2023 10:16:46 +0530</pubDate>
       
-      <guid>https://chaitanyashahare.com/projects/todo/</guid>
-      <description>This is a todo app
-And it does this
-asdjkfla </description>
-    </item>
-    
-    <item>
-      <title>NotesApp</title>
-      <link>https://chaitanyashahare.com/projects/notesapp/</link>
-      <pubDate>Sun, 22 Jan 2023 23:13:32 +0530</pubDate>
-      
-      <guid>https://chaitanyashahare.com/projects/notesapp/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>Math Braintrainer</title>
-      <link>https://chaitanyashahare.com/projects/math-brain-trainer/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://chaitanyashahare.com/projects/math-brain-trainer/</guid>
-      <description></description>
+      <guid>https://chaitanyashahare.com/projects/notes-app/</guid>
+      <description> Deployed App: https://notesapp-3da0b.web.app/
+Introduction It is a simple notes app, which lets you login, add, create and update notes and displays them in a beautiful UI.
+Technologies React Firebase Authentication Firestore Database Tailwind CSS Features Authentication Email &amp;amp; password Authentication Sign in with Google Forget password Logout Create, Read, Update, Display notes Color schemes Light mode Dark mode Simple &amp;amp; subtle UI </description>
     </item>
     
   </channel>
