@@ -2,17 +2,17 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Chaitanya Shahare</title>
-    <link>http://example.org/</link>
+    <link>https://chaitanyashahare.com/</link>
     <description>Recent content on Chaitanya Shahare</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 22 Jan 2023 23:39:41 +0530</lastBuildDate><atom:link href="http://example.org/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 22 Jan 2023 23:39:41 +0530</lastBuildDate><atom:link href="https://chaitanyashahare.com/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Todo</title>
-      <link>http://example.org/projects/todo/</link>
+      <link>https://chaitanyashahare.com/projects/todo/</link>
       <pubDate>Sun, 22 Jan 2023 23:16:58 +0530</pubDate>
       
-      <guid>http://example.org/projects/todo/</guid>
+      <guid>https://chaitanyashahare.com/projects/todo/</guid>
       <description>This is a todo app
 And it does this
 asdjkfla </description>
@@ -20,28 +20,28 @@ asdjkfla </description>
     
     <item>
       <title>NotesApp</title>
-      <link>http://example.org/projects/notesapp/</link>
+      <link>https://chaitanyashahare.com/projects/notesapp/</link>
       <pubDate>Sun, 22 Jan 2023 23:13:32 +0530</pubDate>
       
-      <guid>http://example.org/projects/notesapp/</guid>
+      <guid>https://chaitanyashahare.com/projects/notesapp/</guid>
       <description></description>
     </item>
     
     <item>
       <title>Math Braintrainer</title>
-      <link>http://example.org/projects/math-brain-trainer/</link>
+      <link>https://chaitanyashahare.com/projects/math-brain-trainer/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://example.org/projects/math-brain-trainer/</guid>
+      <guid>https://chaitanyashahare.com/projects/math-brain-trainer/</guid>
       <description></description>
     </item>
     
     <item>
       <title>Surprise Surprise</title>
-      <link>http://example.org/articles/article/</link>
+      <link>https://chaitanyashahare.com/articles/article/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://example.org/articles/article/</guid>
+      <guid>https://chaitanyashahare.com/articles/article/</guid>
       <description>Thank you for your support! Hello. If you like this template, I&amp;rsquo;d be happy to get a coffee donation :)</description>
     </item>
     

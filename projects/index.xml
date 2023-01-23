@@ -2,17 +2,17 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Projects on Chaitanya Shahare</title>
-    <link>http://example.org/projects/</link>
+    <link>https://chaitanyashahare.com/projects/</link>
     <description>Recent content in Projects on Chaitanya Shahare</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 22 Jan 2023 23:16:58 +0530</lastBuildDate><atom:link href="http://example.org/projects/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 22 Jan 2023 23:16:58 +0530</lastBuildDate><atom:link href="https://chaitanyashahare.com/projects/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Todo</title>
-      <link>http://example.org/projects/todo/</link>
+      <link>https://chaitanyashahare.com/projects/todo/</link>
       <pubDate>Sun, 22 Jan 2023 23:16:58 +0530</pubDate>
       
-      <guid>http://example.org/projects/todo/</guid>
+      <guid>https://chaitanyashahare.com/projects/todo/</guid>
       <description>This is a todo app
 And it does this
 asdjkfla </description>
@@ -20,19 +20,19 @@ asdjkfla </description>
     
     <item>
       <title>NotesApp</title>
-      <link>http://example.org/projects/notesapp/</link>
+      <link>https://chaitanyashahare.com/projects/notesapp/</link>
       <pubDate>Sun, 22 Jan 2023 23:13:32 +0530</pubDate>
       
-      <guid>http://example.org/projects/notesapp/</guid>
+      <guid>https://chaitanyashahare.com/projects/notesapp/</guid>
       <description></description>
     </item>
     
     <item>
       <title>Math Braintrainer</title>
-      <link>http://example.org/projects/math-brain-trainer/</link>
+      <link>https://chaitanyashahare.com/projects/math-brain-trainer/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>http://example.org/projects/math-brain-trainer/</guid>
+      <guid>https://chaitanyashahare.com/projects/math-brain-trainer/</guid>
       <description></description>
     </item>
     
