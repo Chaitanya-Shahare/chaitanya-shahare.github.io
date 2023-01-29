@@ -3,25 +3,7 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://chaitanyashahare.com/</loc>
-    <lastmod>2023-01-23T10:16:46+05:30</lastmod>
-  </url><url>
-    <loc>https://chaitanyashahare.com/tags/firebase/</loc>
-    <lastmod>2023-01-23T10:16:46+05:30</lastmod>
-  </url><url>
-    <loc>https://chaitanyashahare.com/projects/notes-app/</loc>
-    <lastmod>2023-01-23T10:16:46+05:30</lastmod>
-  </url><url>
-    <loc>https://chaitanyashahare.com/projects/</loc>
-    <lastmod>2023-01-23T10:16:46+05:30</lastmod>
-  </url><url>
-    <loc>https://chaitanyashahare.com/tags/react/</loc>
-    <lastmod>2023-01-23T10:16:46+05:30</lastmod>
-  </url><url>
-    <loc>https://chaitanyashahare.com/tags/</loc>
-    <lastmod>2023-01-23T10:16:46+05:30</lastmod>
-  </url><url>
-    <loc>https://chaitanyashahare.com/tags/tailwindcss/</loc>
-    <lastmod>2023-01-23T10:16:46+05:30</lastmod>
+    <lastmod>2023-01-22T23:39:41+05:30</lastmod>
   </url><url>
     <loc>https://chaitanyashahare.com/contact/</loc>
     <lastmod>2023-01-22T23:39:41+05:30</lastmod>
@@ -31,5 +13,7 @@
     <loc>https://chaitanyashahare.com/categories/</loc>
   </url><url>
     <loc>https://chaitanyashahare.com/articles/article/</loc>
+  </url><url>
+    <loc>https://chaitanyashahare.com/tags/</loc>
   </url>
 </urlset>
