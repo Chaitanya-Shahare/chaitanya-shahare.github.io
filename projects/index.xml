@@ -6,7 +6,19 @@
     <description>Recent content in Projects on Chaitanya Shahare</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 23 Jan 2023 10:16:46 +0530</lastBuildDate><atom:link href="https://chaitanyashahare.com/projects/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 29 Jan 2023 13:32:49 +0530</lastBuildDate><atom:link href="https://chaitanyashahare.com/projects/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Markdown Previewer</title>
+      <link>https://chaitanyashahare.com/projects/markdown-previewer/</link>
+      <pubDate>Sun, 29 Jan 2023 13:32:49 +0530</pubDate>
+      
+      <guid>https://chaitanyashahare.com/projects/markdown-previewer/</guid>
+      <description> Deployed App : https://markedup-49978.web.app
+Source Code: https://github.com/Chaitanya-Shahare/markdown-previewer
+Summary A simple markdown editor with real time previewing.
+Technologies React Marked Library </description>
+    </item>
+    
     <item>
       <title>Notes App</title>
       <link>https://chaitanyashahare.com/projects/notes-app/</link>
