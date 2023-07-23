@@ -6,7 +6,21 @@
     <description>Recent content in Projects on Chaitanya Shahare</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 29 Jan 2023 13:32:49 +0530</lastBuildDate><atom:link href="https://chaitanyashahare.com/projects/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 23 Jul 2023 23:27:26 +0530</lastBuildDate><atom:link href="https://chaitanyashahare.com/projects/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Lazygit for Vscode Extension</title>
+      <link>https://chaitanyashahare.com/projects/lazygit-for-vscode-extension/</link>
+      <pubDate>Sun, 23 Jul 2023 23:27:26 +0530</pubDate>
+      
+      <guid>https://chaitanyashahare.com/projects/lazygit-for-vscode-extension/</guid>
+      <description>Deployed Extension:
+https://marketplace.visualstudio.com/items?itemName=ChaitanyaShahare.lazygit
+Source Code on GitHub:
+https://github.com/Chaitanya-Shahare/lazygi-for-vscode
+Introduction A simple extension for Visual Studio Code to add a function and a chorded keybind to open Lazygit an TUI(Terminal User Interface) Git client in a terminal on the main editor pane of the VS Code.
+Technologies TypeScript Features Provides the function lazygit.openLazygit to open lazygit in main editor pane of VS Code. Chorded Keybind cmd+g g to open lazygit in main editor pane.</description>
+    </item>
+    
     <item>
       <title>Markdown Previewer</title>
       <link>https://chaitanyashahare.com/projects/markdown-previewer/</link>
