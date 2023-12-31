@@ -18,7 +18,7 @@ https://marketplace.visualstudio.com/items?itemName=ChaitanyaShahare.lazygit
 Source Code on GitHub:
 https://github.com/Chaitanya-Shahare/lazygi-for-vscode
 Introduction A simple extension for Visual Studio Code to add a function and a chorded keybind to open Lazygit an TUI(Terminal User Interface) Git client in a terminal on the main editor pane of the VS Code.
-Technologies TypeScript Features Provides the function lazygit.openLazygit to open lazygit in main editor pane of VS Code. Chorded Keybind cmd+g g to open lazygit in main editor pane.</description>
+Technologies TypeScript VS Code Extension API GitHub Actions Features Provides the function lazygit.openLazygit to open lazygit in main editor pane of VS Code. Chorded Keybind cmd+g g to open lazygit in main editor pane.</description>
     </item>
     
     <item>
