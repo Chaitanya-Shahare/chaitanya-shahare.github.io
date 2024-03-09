@@ -6,12 +6,12 @@
     <description>Recent content in TailwindCSS on Chaitanya Shahare</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 23 Jan 2023 10:16:46 +0530</lastBuildDate>
+    <lastBuildDate>Thu, 23 Feb 2023 10:16:46 +0530</lastBuildDate>
     <atom:link href="https://chaitanyashahare.com/tags/tailwindcss/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Notes App</title>
       <link>https://chaitanyashahare.com/projects/notes-app/</link>
-      <pubDate>Mon, 23 Jan 2023 10:16:46 +0530</pubDate>
+      <pubDate>Thu, 23 Feb 2023 10:16:46 +0530</pubDate>
       <guid>https://chaitanyashahare.com/projects/notes-app/</guid>
       <description> Deployed App: https://notesapp-3da0b.web.app/&#xA;Source Code: https://github.com/Chaitanya-Shahare/notes-app&#xA;Introduction It is a simple notes app, which lets you login, add, create and update notes and displays them in a beautiful UI.&#xA;Technologies React Firebase Authentication Firestore Database Tailwind CSS Features Authentication Email &amp;amp; password Authentication Sign in with Google Forget password Logout Create, Read, Update, Display notes Color schemes Light mode Dark mode Simple &amp;amp; subtle UI </description>
     </item>
