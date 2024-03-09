@@ -5,6 +5,7 @@
     <link>https://chaitanyashahare.com/categories/</link>
     <description>Recent content in Categories on Chaitanya Shahare</description>
     <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language><atom:link href="https://chaitanyashahare.com/categories/index.xml" rel="self" type="application/rss+xml" />
+    <language>en-us</language>
+    <atom:link href="https://chaitanyashahare.com/categories/index.xml" rel="self" type="application/rss+xml" />
   </channel>
 </rss>
