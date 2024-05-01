@@ -3,10 +3,13 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://chaitanyashahare.com/</loc>
-    <lastmod>2023-10-13T12:42:31+05:30</lastmod>
+    <lastmod>2024-05-01T13:39:29+05:30</lastmod>
+  </url><url>
+    <loc>https://chaitanyashahare.com/projects/pong-game-cpp/</loc>
+    <lastmod>2024-05-01T13:39:29+05:30</lastmod>
   </url><url>
     <loc>https://chaitanyashahare.com/projects/</loc>
-    <lastmod>2023-10-13T12:42:31+05:30</lastmod>
+    <lastmod>2024-05-01T13:39:29+05:30</lastmod>
   </url><url>
     <loc>https://chaitanyashahare.com/projects/spotify-notifier/</loc>
     <lastmod>2023-10-13T12:42:31+05:30</lastmod>
@@ -44,9 +47,6 @@
     <loc>https://chaitanyashahare.com/projects/interactive-rating-component/</loc>
     <lastmod>2023-01-09T12:14:17+05:30</lastmod>
   </url><url>
-    <loc>https://chaitanyashahare.com/projects/stats-preview-card-project/</loc>
-    <lastmod>2023-01-09T12:14:17+05:30</lastmod>
-  </url><url>
     <loc>https://chaitanyashahare.com/projects/nft-preview-card/</loc>
     <lastmod>2023-01-03T12:11:46+05:30</lastmod>
   </url><url>
@@ -55,6 +55,9 @@
   </url><url>
     <loc>https://chaitanyashahare.com/projects/movie-app/</loc>
     <lastmod>2022-12-05T12:06:20+05:30</lastmod>
+  </url><url>
+    <loc>https://chaitanyashahare.com/projects/stats-preview-card-project/</loc>
+    <lastmod>2022-11-29T19:21:27+05:30</lastmod>
   </url><url>
     <loc>https://chaitanyashahare.com/projects/advice-generator-app/</loc>
     <lastmod>2022-11-20T11:56:19+05:30</lastmod>
