@@ -6,8 +6,15 @@
     <description>Recent content on Chaitanya Shahare</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 01 May 2024 13:39:29 +0530</lastBuildDate>
+    <lastBuildDate>Sun, 26 May 2024 19:07:54 +0530</lastBuildDate>
     <atom:link href="https://chaitanyashahare.com/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Pokedex CLI</title>
+      <link>https://chaitanyashahare.com/projects/pokedexcli/</link>
+      <pubDate>Sun, 26 May 2024 19:07:54 +0530</pubDate>
+      <guid>https://chaitanyashahare.com/projects/pokedexcli/</guid>
+      <description>Source Code on GitHub:&#xA;https://github.com/Chaitanya-Shahare/pokedexcli&#xA;Introduction Pokedex CLI is a command-line interface application written in Go. It allows users to interact with the Pokemon API to explore the map, catch and inspect Pokemon.&#xA;Technologies Go Pokemon API (https://pokeapi.co/) Features Commands Map Locations: The application allows users to explore the map using the map &amp;amp; mapb command. This will display the list of Pokemon available in the map. map command displays next 20 locations in the map.</description>
+    </item>
     <item>
       <title>Ping Pong Game in C&#43;&#43;</title>
       <link>https://chaitanyashahare.com/projects/pong-game-cpp/</link>
