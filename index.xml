@@ -16,6 +16,13 @@
       <description>Source Code on GitHub:&#xA;https://github.com/Chaitanya-Shahare/pokedexcli&#xA;Introduction Pokedex CLI is a command-line interface application written in Go. It allows users to interact with the Pokemon API to explore the map, catch and inspect Pokemon.&#xA;Technologies Go Pokemon API (https://pokeapi.co/) Features Commands Map Locations: The application allows users to explore the map using the map &amp;amp; mapb command. This will display the list of Pokemon available in the map. map command displays next 20 locations in the map.</description>
     </item>
     <item>
+      <title>Ninjas Api</title>
+      <link>https://chaitanyashahare.com/projects/ninjas-api/</link>
+      <pubDate>Thu, 09 May 2024 19:48:28 +0530</pubDate>
+      <guid>https://chaitanyashahare.com/projects/ninjas-api/</guid>
+      <description>Source Code on GitHub:&#xA;https://github.com/Chaitanya-Shahare/ninjas-api&#xA;Introduction This is a RESTful API built with NestJS for managing Ninjas. The API allows you to create, read, update, and delete Ninjas.&#xA;Technologies Node.js NestJS TypeScript MongoDB Endpoints GET /ninjas This endpoint retrieves all ninjas. You can filter the ninjas by their weapon type by passing the &amp;lsquo;weapon&amp;rsquo; query parameter. The &amp;lsquo;weapon&amp;rsquo; parameter can be either &amp;lsquo;stars&amp;rsquo; or &amp;rsquo;nunchucks&amp;rsquo;.&#xA;GET /ninjas/:id This endpoint retrieves a single ninja by their ID.</description>
+    </item>
+    <item>
       <title>Ping Pong Game in C&#43;&#43;</title>
       <link>https://chaitanyashahare.com/projects/pong-game-cpp/</link>
       <pubDate>Wed, 01 May 2024 13:39:29 +0530</pubDate>

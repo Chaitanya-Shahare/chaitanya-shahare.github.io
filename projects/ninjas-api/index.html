@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Ninjas Api | Chaitanya Shahare</title>
+<meta name="keywords" content="" />
+<meta name="description" content="Source Code on GitHub:
+https://github.com/Chaitanya-Shahare/ninjas-api
+Introduction This is a RESTful API built with NestJS for managing Ninjas. The API allows you to create, read, update, and delete Ninjas.
+Technologies Node.js NestJS TypeScript MongoDB Endpoints GET /ninjas This endpoint retrieves all ninjas. You can filter the ninjas by their weapon type by passing the &lsquo;weapon&rsquo; query parameter. The &lsquo;weapon&rsquo; parameter can be either &lsquo;stars&rsquo; or &rsquo;nunchucks&rsquo;.
+GET /ninjas/:id This endpoint retrieves a single ninja by their ID.">
+<meta name="author" content="Chaitanya">
+<link rel="canonical" href="https://chaitanyashahare.com/projects/ninjas-api/" />
+<link crossorigin="anonymous" href="/assets/css/stylesheet.min.7bfe087ae72df31787ec7a1360dd05ee246a179b51cf7a30a904b39d7f813b69.css" integrity="sha256-e/4Ieuct8xeH7HoTYN0F7iRqF5tRz3owqQSznX&#43;BO2k=" rel="preload stylesheet" as="style">
+<script defer crossorigin="anonymous" src="/assets/js/highlight.min.30d2332871da51f600f574811c17751e6c862577d450b624f86e2bc8a6e31221.js" integrity="sha256-MNIzKHHaUfYA9XSBHBd1HmyGJXfUULYk&#43;G4ryKbjEiE="
+    onload="hljs.initHighlightingOnLoad();"></script>
+<link rel="icon" href="https://chaitanyashahare.com/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://chaitanyashahare.com/images/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://chaitanyashahare.com/images/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://chaitanyashahare.com/images/apple-touch-icon.png">
+<link rel="mask-icon" href="https://chaitanyashahare.com/images/apple-touch-icon.png">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --hljs-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+</noscript>
+</head>
+
+<body class="" id="top">
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://chaitanyashahare.com" accesskey="h" title="Chaitanya Shahare (Alt + H)">Chaitanya Shahare</a>
+            <span class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </span>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="/" title="Home"><span>Home</span></a>
+            </li>
+            <li>
+                <a href="https://chaitanyashahare.com/projects/" title="Projects">
+                    <span>Projects</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://blog.chaitanyashahare.com/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://chaitanyashahare.com/contact/" title="Contact">
+                    <span>Contact</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <div class="breadcrumbs"><a href="https://chaitanyashahare.com">Home</a>&nbsp;»&nbsp;<a href="https://chaitanyashahare.com/projects/">Projects</a></div>
+    <h1 class="post-title">
+      Ninjas Api
+    </h1>
+    <div class="post-meta"><span title='2024-05-09 19:48:28 +0530 IST'>May 9, 2024</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;Chaitanya</div>
+  </header> <div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">Table of Contents</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#introduction" aria-label="Introduction">Introduction</a></li>
+                <li>
+                    <a href="#technologies" aria-label="Technologies">Technologies</a></li>
+                <li>
+                    <a href="#endpoints" aria-label="Endpoints">Endpoints</a><ul>
+                        
+                <li>
+                    <a href="#get-ninjas" aria-label="GET /ninjas">GET /ninjas</a></li>
+                <li>
+                    <a href="#get-ninjasid" aria-label="GET /ninjas/:id">GET /ninjas/:id</a></li>
+                <li>
+                    <a href="#post-ninjas" aria-label="POST /ninjas">POST /ninjas</a></li>
+                <li>
+                    <a href="#put-ninjasid" aria-label="PUT /ninjas/:id">PUT /ninjas/:id</a></li>
+                <li>
+                    <a href="#delete-ninjasid" aria-label="DELETE /ninjas/:id">DELETE /ninjas/:id</a></li></ul>
+                </li>
+                <li>
+                    <a href="#dtos" aria-label="DTOs">DTOs</a><ul>
+                        
+                <li>
+                    <a href="#createninjadto" aria-label="CreateNinjaDto">CreateNinjaDto</a></li>
+                <li>
+                    <a href="#updateninjadto" aria-label="UpdateNinjaDto">UpdateNinjaDto</a></li></ul>
+                </li>
+                <li>
+                    <a href="#services" aria-label="Services">Services</a><ul>
+                        
+                <li>
+                    <a href="#ninjasservice" aria-label="NinjasService">NinjasService</a></li></ul>
+                </li>
+                <li>
+                    <a href="#modules" aria-label="Modules">Modules</a><ul>
+                        
+                <li>
+                    <a href="#ninjasmodule" aria-label="NinjasModule">NinjasModule</a></li></ul>
+                </li>
+                <li>
+                    <a href="#controllers" aria-label="Controllers">Controllers</a><ul>
+                        
+                <li>
+                    <a href="#ninjascontroller" aria-label="NinjasController">NinjasController</a></li></ul>
+                </li>
+                <li>
+                    <a href="#running-the-api" aria-label="Running the API">Running the API</a></li>
+                <li>
+                    <a href="#testing-the-api" aria-label="Testing the API">Testing the API</a></li>
+                <li>
+                    <a href="#links" aria-label="Links">Links</a>
+                </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content">
+  <p><img loading="lazy" src="/images/projects/ninjas-api/banner.png" alt="Ninjas Api  screenshot"  />
+</p>
+<ul>
+<li>
+<p>Source Code on GitHub:</p>
+<blockquote>
+<p><a href="https://github.com/Chaitanya-Shahare/ninjas-api">https://github.com/Chaitanya-Shahare/ninjas-api</a></p>
+</blockquote>
+</li>
+</ul>
+<h2 id="introduction">Introduction</h2>
+<p>This is a RESTful API built with NestJS for managing Ninjas. The API allows you to create, read, update, and delete Ninjas.</p>
+<h2 id="technologies">Technologies</h2>
+<ul>
+<li>Node.js</li>
+<li>NestJS</li>
+<li>TypeScript</li>
+<li>MongoDB</li>
+</ul>
+<h2 id="endpoints">Endpoints</h2>
+<h3 id="get-ninjas">GET /ninjas</h3>
+<p>This endpoint retrieves all ninjas. You can filter the ninjas by their weapon type by passing the &lsquo;weapon&rsquo; query parameter. The &lsquo;weapon&rsquo; parameter can be either &lsquo;stars&rsquo; or &rsquo;nunchucks&rsquo;.</p>
+<h3 id="get-ninjasid">GET /ninjas/:id</h3>
+<p>This endpoint retrieves a single ninja by their ID.</p>
+<h3 id="post-ninjas">POST /ninjas</h3>
+<p>This endpoint creates a new ninja. The request body should be a JSON object that follows the <code>CreateNinjaDto</code> schema.</p>
+<h3 id="put-ninjasid">PUT /ninjas/:id</h3>
+<p>This endpoint updates a ninja by their ID. The request body should be a JSON object that follows the <code>UpdateNinjaDto</code> schema.</p>
+<h3 id="delete-ninjasid">DELETE /ninjas/:id</h3>
+<p>This endpoint deletes a ninja by their ID.</p>
+<h2 id="dtos">DTOs</h2>
+<h3 id="createninjadto">CreateNinjaDto</h3>
+<p>This is the schema for creating a new ninja.</p>
+<h3 id="updateninjadto">UpdateNinjaDto</h3>
+<p>This is the schema for updating an existing ninja.</p>
+<h2 id="services">Services</h2>
+<h3 id="ninjasservice">NinjasService</h3>
+<p>This service contains the business logic for managing ninjas. It is responsible for getting all ninjas, getting a single ninja by their ID, creating a new ninja, updating a ninja, and deleting a ninja.</p>
+<h2 id="modules">Modules</h2>
+<h3 id="ninjasmodule">NinjasModule</h3>
+<p>This module imports and provides the <code>NinjasController</code> and <code>NinjasService</code>.</p>
+<h2 id="controllers">Controllers</h2>
+<h3 id="ninjascontroller">NinjasController</h3>
+<p>This controller handles HTTP requests and responses for the ninjas API. It uses the <code>NinjasService</code> to perform operations.</p>
+<h2 id="running-the-api">Running the API</h2>
+<p>To run the API, use the following command:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">npm run start
+</span></span></code></pre></div><h2 id="testing-the-api">Testing the API</h2>
+<p>To test the API, use the following command:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">npm run <span class="nb">test</span>
+</span></span></code></pre></div><h2 id="links">Links</h2>
+<ul>
+<li>Source Code: <a href="https://github.com/Chaitanya-Shahare/ninjas-api">https://github.com/Chaitanya-Shahare/ninjas-api</a></li>
+</ul>
+
+  </div>
+
+  <footer class="post-footer">
+
+<div class="share-buttons">
+
+    <a target="_blank" rel="noopener noreferrer" aria-label="share Ninjas Api on linkedin"
+        href="https://www.linkedin.com/in/cs03/">
+        <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve">
+            <path
+                d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-288.985,423.278l0,-225.717l-75.04,0l0,225.717l75.04,0Zm270.539,0l0,-129.439c0,-69.333 -37.018,-101.586 -86.381,-101.586c-39.804,0 -57.634,21.891 -67.617,37.266l0,-31.958l-75.021,0c0.995,21.181 0,225.717 0,225.717l75.02,0l0,-126.056c0,-6.748 0.486,-13.492 2.474,-18.315c5.414,-13.475 17.767,-27.434 38.494,-27.434c27.135,0 38.007,20.707 38.007,51.037l0,120.768l75.024,0Zm-307.552,-334.556c-25.674,0 -42.448,16.879 -42.448,39.002c0,21.658 16.264,39.002 41.455,39.002l0.484,0c26.165,0 42.452,-17.344 42.452,-39.002c-0.485,-22.092 -16.241,-38.954 -41.943,-39.002Z" />
+        </svg>
+    </a>
+</div>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+    <span> 2023 | Chaitanya Shahare
+      
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerText = 'copy';
+
+        function copyingDone() {
+            copybutton.innerText = 'copied!';
+            setTimeout(() => {
+                copybutton.innerText = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>
