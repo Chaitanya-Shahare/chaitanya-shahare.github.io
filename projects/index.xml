@@ -6,8 +6,15 @@
     <description>Recent content in Projects on Chaitanya Shahare</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 26 May 2024 19:07:54 +0530</lastBuildDate>
+    <lastBuildDate>Tue, 04 Jun 2024 09:36:29 +0530</lastBuildDate>
     <atom:link href="https://chaitanyashahare.com/projects/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Chirpy</title>
+      <link>https://chaitanyashahare.com/projects/chirpy/</link>
+      <pubDate>Tue, 04 Jun 2024 09:36:29 +0530</pubDate>
+      <guid>https://chaitanyashahare.com/projects/chirpy/</guid>
+      <description>Source Code on GitHub:&#xA;https://github.com/Chaitanya-Shahare/chirpy&#xA;Introduction Chirpy is a robust social networking application backend built in Go. It allows users to create, retrieve, and delete short messages, known as &amp;ldquo;chirps&amp;rdquo;.&#xA;Technologies Go JWT Refresh Tokens Access Tokens JSON for storing data Features User registration and authentication: Users can register and authenticate themselves using their credentials. Create, retrieve, and delete chirps: Users can create their own chirps, view all chirps, and delete their chirps.</description>
+    </item>
     <item>
       <title>Pokedex CLI</title>
       <link>https://chaitanyashahare.com/projects/pokedexcli/</link>

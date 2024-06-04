@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Chirpy | Chaitanya Shahare</title>
+<meta name="keywords" content="" />
+<meta name="description" content="Source Code on GitHub:
+https://github.com/Chaitanya-Shahare/chirpy
+Introduction Chirpy is a robust social networking application backend built in Go. It allows users to create, retrieve, and delete short messages, known as &ldquo;chirps&rdquo;.
+Technologies Go JWT Refresh Tokens Access Tokens JSON for storing data Features User registration and authentication: Users can register and authenticate themselves using their credentials. Create, retrieve, and delete chirps: Users can create their own chirps, view all chirps, and delete their chirps.">
+<meta name="author" content="Chaitanya">
+<link rel="canonical" href="https://chaitanyashahare.com/projects/chirpy/" />
+<link crossorigin="anonymous" href="/assets/css/stylesheet.min.5daa5904b2beb922af2ac065884ea45d502cd8ce2c6c883d31740bc010ecf24e.css" integrity="sha256-XapZBLK&#43;uSKvKsBliE6kXVAs2M4sbIg9MXQLwBDs8k4=" rel="preload stylesheet" as="style">
+<script defer crossorigin="anonymous" src="/assets/js/highlight.min.30d2332871da51f600f574811c17751e6c862577d450b624f86e2bc8a6e31221.js" integrity="sha256-MNIzKHHaUfYA9XSBHBd1HmyGJXfUULYk&#43;G4ryKbjEiE="
+    onload="hljs.initHighlightingOnLoad();"></script>
+<link rel="icon" href="https://chaitanyashahare.com/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://chaitanyashahare.com/images/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://chaitanyashahare.com/images/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://chaitanyashahare.com/images/apple-touch-icon.png">
+<link rel="mask-icon" href="https://chaitanyashahare.com/images/apple-touch-icon.png">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --hljs-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+</noscript>
+</head>
+
+<body class="" id="top">
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://chaitanyashahare.com" accesskey="h" title="Chaitanya Shahare (Alt + H)">Chaitanya Shahare</a>
+            <span class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </span>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="/" title="Home"><span>Home</span></a>
+            </li>
+            <li>
+                <a href="https://chaitanyashahare.com/projects/" title="Projects">
+                    <span>Projects</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://blog.chaitanyashahare.com/" title="Blog">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://chaitanyashahare.com/contact/" title="Contact">
+                    <span>Contact</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <div class="breadcrumbs"><a href="https://chaitanyashahare.com">Home</a>&nbsp;»&nbsp;<a href="https://chaitanyashahare.com/projects/">Projects</a></div>
+    <h1 class="post-title">
+      Chirpy
+    </h1>
+    <div class="post-meta"><span title='2024-06-04 09:36:29 +0530 IST'>June 4, 2024</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;Chaitanya</div>
+  </header> <div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">Table of Contents</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#introduction" aria-label="Introduction">Introduction</a></li>
+                <li>
+                    <a href="#technologies" aria-label="Technologies">Technologies</a></li>
+                <li>
+                    <a href="#features" aria-label="Features">Features</a></li>
+                <li>
+                    <a href="#getting-started" aria-label="Getting Started">Getting Started</a><ul>
+                        
+                <li>
+                    <a href="#prerequisites" aria-label="Prerequisites">Prerequisites</a></li>
+                <li>
+                    <a href="#installation" aria-label="Installation">Installation</a></li></ul>
+                </li>
+                <li>
+                    <a href="#usage" aria-label="Usage">Usage</a><ul>
+                        
+                <li>
+                    <a href="#user-endpoints" aria-label="User Endpoints">User Endpoints</a></li>
+                <li>
+                    <a href="#chirp-endpoints" aria-label="Chirp Endpoints">Chirp Endpoints</a></li>
+                <li>
+                    <a href="#token-endpoints" aria-label="Token Endpoints">Token Endpoints</a></li></ul>
+                </li>
+                <li>
+                    <a href="#links" aria-label="Links">Links</a>
+                </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content">
+  <p><img loading="lazy" src="/images/projects/chirpy/banner.png" alt="Chirpy  screenshot"  />
+</p>
+<ul>
+<li>
+<p>Source Code on GitHub:</p>
+<blockquote>
+<p><a href="https://github.com/Chaitanya-Shahare/chirpy">https://github.com/Chaitanya-Shahare/chirpy</a></p>
+</blockquote>
+</li>
+</ul>
+<h2 id="introduction">Introduction</h2>
+<p>Chirpy is a robust social networking application backend built in Go. It allows users
+to create, retrieve, and delete short messages, known as &ldquo;chirps&rdquo;.</p>
+<h2 id="technologies">Technologies</h2>
+<ul>
+<li>Go</li>
+<li>JWT</li>
+<li>Refresh Tokens</li>
+<li>Access Tokens</li>
+<li>JSON for storing data</li>
+</ul>
+<h2 id="features">Features</h2>
+<ul>
+<li><strong>User registration and authentication</strong>: Users can register and authenticate
+themselves using their credentials.</li>
+<li><strong>Create, retrieve, and delete chirps</strong>: Users can create their own chirps, view
+all chirps, and delete their chirps.</li>
+<li><strong>User profile updates</strong>: Users can update their profile information.</li>
+<li><strong>Token-based authentication with JWT</strong>: The application uses JSON Web Tokens
+(JWT) for secure, token-based user authentication.</li>
+<li><strong>Refresh and Access Tokens</strong>: The application uses a combination of refresh and
+access tokens to maintain user sessions and re-authenticate users without
+asking for their credentials.</li>
+<li><strong>Middleware for metrics and logging</strong>: The application includes middleware for
+capturing metrics and logging information about requests and responses.</li>
+</ul>
+<h2 id="getting-started">Getting Started</h2>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Go 1.16 or later</li>
+<li>A text editor or IDE (like Neovim)</li>
+</ul>
+<h3 id="installation">Installation</h3>
+<p>Follow the steps below to get the application up and running on your local
+machine:</p>
+<ol>
+<li>
+<p>Clone the repository:</p>
+<p><code>git clone https://github.com/Chaitanya-Shahare/chirpy.git</code></p>
+</li>
+<li>
+<p>Navigate to the project directory:</p>
+<p><code>cd chirpy</code></p>
+</li>
+<li>
+<p>Install the dependencies:</p>
+<p><code>go mod download</code></p>
+</li>
+<li>
+<p>Copy the <code>.env.example</code> file and rename it to <code>.env</code>, then replace the
+placeholder values with your actual data:</p>
+<p><code>cp .env.example .env</code></p>
+</li>
+<li>
+<p>Run the application:</p>
+<p><code>go run main.go</code></p>
+</li>
+</ol>
+<h2 id="usage">Usage</h2>
+<p>Once the server is running, you can interact with the API using a tool like
+<code>curl</code> or Postman. The available endpoints are grouped as follows:</p>
+<h3 id="user-endpoints">User Endpoints</h3>
+<ul>
+<li><code>POST /api/users</code>: Register a new user. The request body should include
+<code>username</code>, <code>email</code>, and <code>password</code>.</li>
+<li><code>POST /api/login</code>: Authenticate a user and receive a JWT. The request body
+should include <code>email</code> and <code>password</code>.</li>
+<li><code>PUT /api/users</code>: Update a user&rsquo;s profile. This endpoint requires
+authorization. The request body should include any of the fields that need to
+be updated.</li>
+</ul>
+<h3 id="chirp-endpoints">Chirp Endpoints</h3>
+<ul>
+<li><code>POST /api/chirps</code>: Create a new chirp. This endpoint requires authorization.
+The request body should include <code>content</code>.</li>
+<li><code>GET /api/chirps</code>: Retrieve all chirps. This endpoint does not require
+authorization.</li>
+<li><code>GET /api/chirps/{chirpID}</code>: Retrieve a specific chirp. This endpoint does
+not require authorization.</li>
+<li><code>DELETE /api/chirps/{chirpID}</code>: Delete a specific chirp. This endpoint
+requires authorization.</li>
+</ul>
+<h3 id="token-endpoints">Token Endpoints</h3>
+<ul>
+<li><code>POST /api/refresh</code>: Refresh a user&rsquo;s JWT. The request body should include
+<code>refreshToken</code>.</li>
+<li><code>POST /api/revoke</code>: Revoke a user&rsquo;s refresh token. This endpoint requires
+authorization.</li>
+</ul>
+<h2 id="links">Links</h2>
+<ul>
+<li>Source Code: <a href="https://github.com/Chaitanya-Shahare/chirpy">https://github.com/Chaitanya-Shahare/chirpy</a></li>
+</ul>
+
+  </div>
+
+  <footer class="post-footer">
+
+<div class="share-buttons">
+
+    <a target="_blank" rel="noopener noreferrer" aria-label="share Chirpy on linkedin"
+        href="https://www.linkedin.com/in/cs03/">
+        <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve">
+            <path
+                d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-288.985,423.278l0,-225.717l-75.04,0l0,225.717l75.04,0Zm270.539,0l0,-129.439c0,-69.333 -37.018,-101.586 -86.381,-101.586c-39.804,0 -57.634,21.891 -67.617,37.266l0,-31.958l-75.021,0c0.995,21.181 0,225.717 0,225.717l75.02,0l0,-126.056c0,-6.748 0.486,-13.492 2.474,-18.315c5.414,-13.475 17.767,-27.434 38.494,-27.434c27.135,0 38.007,20.707 38.007,51.037l0,120.768l75.024,0Zm-307.552,-334.556c-25.674,0 -42.448,16.879 -42.448,39.002c0,21.658 16.264,39.002 41.455,39.002l0.484,0c26.165,0 42.452,-17.344 42.452,-39.002c-0.485,-22.092 -16.241,-38.954 -41.943,-39.002Z" />
+        </svg>
+    </a>
+</div>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+    <span> 2023 | Chaitanya Shahare
+      
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerText = 'copy';
+
+        function copyingDone() {
+            copybutton.innerText = 'copied!';
+            setTimeout(() => {
+                copybutton.innerText = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>
