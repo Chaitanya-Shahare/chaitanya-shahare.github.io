@@ -6,8 +6,15 @@
     <description>Recent content on Chaitanya Shahare</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 04 Jun 2024 09:36:29 +0530</lastBuildDate>
+    <lastBuildDate>Wed, 21 Aug 2024 12:09:56 +0530</lastBuildDate>
     <atom:link href="https://chaitanyashahare.com/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Block Site</title>
+      <link>https://chaitanyashahare.com/projects/block-site/</link>
+      <pubDate>Wed, 21 Aug 2024 12:09:56 +0530</pubDate>
+      <guid>https://chaitanyashahare.com/projects/block-site/</guid>
+      <description>Block-Site is a simple and effective command-line tool that helps you block and unblock websites by modifying the /etc/hosts file. With an easy-to-use interface, the tool allows users to manage site access directly from the terminal using Homebrew.&#xA;Source Code on GitHub: https://github.com/Chaitanya-Shahare/block-site&#xA;Introduction Managing online distractions has never been easier. Block-Site is a bash script designed for macOS and Linux users, allowing them to block or unblock websites effortlessly.</description>
+    </item>
     <item>
       <title>Chirpy</title>
       <link>https://chaitanyashahare.com/projects/chirpy/</link>
