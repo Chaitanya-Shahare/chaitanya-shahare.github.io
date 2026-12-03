@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaitanya Shahare · The Engineered Life</title>
+<meta name="description" content="A field manual for building and living with simple systems: AI agents, developer workflow, body and mind. By Chaitanya Shahare.">
+<meta property="og:title" content="Chaitanya Shahare · The Engineered Life">
+<meta property="og:description" content="I build the simplest systems that get results, in code and in life.">
+<meta property="og:image" content="https://chaitanyashahare.com/images/chaitanya-1200.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#efe9dd">
+<link rel="icon" href="/images/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#efe9dd;--paper2:#e6dfd0;--ink:#1c1a16;--mut:#6b6457;--rule:#1c1a16;--hair:#c9c0ad;--acc:#b4401b;
+--serif:"Cormorant Garamond",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif;--w:1180px;--p:clamp(18px,4.5vw,44px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.w{max-width:var(--w);margin:0 auto;padding:0 var(--p)}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:9}
+
+/* top strip */
+.strip{border-bottom:1px solid var(--rule)}
+.strip .w{display:flex;justify-content:space-between;align-items:center;height:52px;gap:16px}
+.strip nav{display:flex;gap:26px}
+.strip a{text-decoration:none;padding:14px 0;background:linear-gradient(currentColor,currentColor) 0 72%/0 1px no-repeat;transition:background-size .25s}
+.strip a:hover{background-size:100% 1px}
+
+/* masthead */
+.mast{padding:34px 0 0}
+.mast .row{display:flex;justify-content:space-between;gap:16px;color:var(--mut)}
+.mast h1{font:500 clamp(64px,13.2vw,184px)/.92 var(--serif);letter-spacing:-.025em;margin:18px 0 22px;white-space:nowrap}
+.mast h1 i{font-weight:500}
+.dbl{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);height:5px}
+[data-enter]{animation:in .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* intro */
+.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);padding:48px 0 72px;align-items:start}
+.intro .lede{font:500 clamp(28px,3.1vw,40px)/1.18 var(--serif);margin:0 0 22px}
+.intro .lede em{color:var(--acc)}
+.intro p{margin:0 0 26px;color:#3b372f;max-width:33em}
+form.sub{display:flex;border:1px solid var(--ink);max-width:460px;background:#f7f3ea}
+form.sub label{position:absolute;left:-999px}
+form.sub input{flex:1;min-width:0;border:0;background:transparent;padding:0 16px;min-height:52px;font:400 16px var(--sans);color:var(--ink)}
+form.sub input:focus{outline:none}form.sub:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+form.sub button{border:0;border-left:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:0 20px;font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+form.sub button:hover{background:var(--acc)}form.sub button:active{transform:translateY(1px)}
+.note{margin-top:12px;color:var(--mut)}
+.plate{position:relative;padding:14px;border:1px solid var(--ink)}
+.plate::before,.plate::after{content:"";position:absolute;width:14px;height:14px;border:solid var(--acc)}
+.plate::before{top:-8px;left:-8px;border-width:2px 0 0 2px}.plate::after{bottom:-8px;right:-8px;border-width:0 2px 2px 0}
+.plate .img{overflow:hidden;aspect-ratio:4/5}
+.plate img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:sepia(.18) contrast(1.03);transition:transform .7s}
+.plate:hover img{transform:scale(1.025)}
+.plate .meta{display:flex;justify-content:space-between;margin-top:12px;color:var(--mut)}
+
+/* sections */
+section.s{border-top:1px solid var(--rule);padding:64px 0 84px}
+.sh{display:grid;grid-template-columns:120px 1fr;gap:24px;margin-bottom:38px;align-items:baseline}
+.sh .no{color:var(--acc)}
+.sh h2{font:500 clamp(40px,4.6vw,60px)/1 var(--serif);margin:0;letter-spacing:-.015em}
+.sh p{grid-column:2;margin:10px 0 0;color:var(--mut);max-width:36em}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.tl li{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--hair);font-size:19px}
+.tl .y{font:500 14px/1.9 var(--mono);color:var(--mut)}
+.tl a{text-decoration-color:var(--acc);text-underline-offset:3px}
+
+/* contents */
+.toc{list-style:none;margin:0;padding:0}
+.toc>li{border-bottom:1px solid var(--hair)}
+.toc>li:first-child{border-top:1px solid var(--hair)}
+.toc .line{display:flex;align-items:baseline;gap:14px;padding:22px 0 8px}
+.toc .no{width:106px;flex:none;color:var(--acc)}
+.toc h3{font:500 clamp(28px,3vw,38px)/1.1 var(--serif);margin:0}
+.toc .dots{flex:1;border-bottom:2px dotted var(--hair);transform:translateY(-6px)}
+.toc .pg{color:var(--mut)}
+.toc .sum{margin:0 0 12px 120px;color:#4a453b;max-width:40em}
+.toc ul{list-style:none;margin:0 0 22px 120px;padding:0}
+.toc ul a{display:inline-flex;gap:10px;padding:6px 0;text-decoration:none;font-size:16.5px}
+.toc ul a span{color:var(--acc);transition:transform .2s}
+.toc ul a:hover{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
+.toc ul a:hover span{transform:translateX(3px)}
+
+/* spec sheets */
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.spec{display:block;text-decoration:none;border:1px solid var(--ink);background:#f6f1e6;transition:transform .2s,box-shadow .2s}
+.spec:hover{transform:translateY(-2px);box-shadow:6px 6px 0 var(--ink)}
+.spec .hd{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--ink);background:var(--ink);color:var(--paper)}
+.spec h3{font:500 34px/1.05 var(--serif);margin:0;padding:18px 16px 6px}
+.spec p{margin:0;padding:0 16px 16px;color:#4a453b;font-size:16px}
+.spec dl{display:grid;grid-template-columns:110px 1fr;margin:0;border-top:1px solid var(--hair)}
+.spec dt,.spec dd{margin:0;padding:9px 16px;border-bottom:1px solid var(--hair);font:400 13.5px var(--mono)}
+.spec dt{color:var(--mut);text-transform:uppercase;letter-spacing:.06em;border-right:1px solid var(--hair)}
+.spec dl>*:nth-last-child(-n+2){border-bottom:0}
+
+/* log */
+.log{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.log a{display:grid;grid-template-columns:120px 1fr auto;gap:24px;padding:16px 0;border-bottom:1px solid var(--hair);text-decoration:none;align-items:baseline}
+.log time{font:400 13.5px var(--mono);color:var(--mut)}
+.log .t{font:500 24px/1.25 var(--serif)}
+.log .ar{color:var(--acc);transition:transform .2s}.log a:hover .ar{transform:translateX(4px)}
+.log a:hover .t{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+
+/* close */
+.close{border-top:1px solid var(--rule);background:var(--ink);color:var(--paper);padding:84px 0}
+.close .grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.close h2{font:500 clamp(44px,5.4vw,74px)/1 var(--serif);margin:14px 0 0;letter-spacing:-.015em}
+.close p{color:#cfc7b6;margin:0 0 22px}
+.close form.sub{border-color:var(--paper);background:transparent}
+.close form.sub input{color:var(--paper)}.close form.sub input::placeholder{color:#9d9585}
+.close form.sub button{background:var(--acc);border-color:var(--paper)}.close form.sub button:hover{background:#d0552b}
+.colo{padding:22px 0;color:var(--mut)}
+.colo .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.colo nav{display:flex;gap:18px;flex-wrap:wrap}.colo a{text-decoration:none;padding:12px 0}.colo a:hover{color:var(--ink)}
+
+@media(max-width:880px){
+ .mast h1{white-space:normal;font-size:clamp(58px,17vw,120px)}
+ .intro,.close .grid{grid-template-columns:1fr}
+ .plate{max-width:440px}
+ .sh,.tl li{grid-template-columns:1fr;gap:6px}.sh p{grid-column:1}
+ .toc .no{width:auto}.toc .sum,.toc ul{margin-left:0}.toc .dots{display:none}
+ .specs{grid-template-columns:1fr}
+ .log a{grid-template-columns:1fr auto}.log time{grid-column:1/-1}
+ .strip nav a:not(:last-child){display:none}.mast .row span:last-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="strip"><div class="w mono"><span>The Engineered Life · Rev. 2026.12</span><nav><a href="#contents">Contents</a><a href="#specs">Built</a><a href="https://blog.chaitanyashahare.com/">Blog</a><a href="#subscribe">Subscribe</a></nav></div></div>
+
+<main id="main">
+<header class="mast"><div class="w">
+  <div class="row mono"><span>A field manual by</span><span>For building and living with simple systems</span></div>
+  <h1 data-enter>Chaitanya <i>Shahare</i></h1>
+  <div class="dbl"></div>
+  <div class="intro">
+    <div>
+      <p class="lede">I build the simplest systems that get results, <em>in code and in life.</em></p>
+      <p>Software engineer. I ship apps on my own with AI agents, then write down exactly how: the tools, the habits and the mistakes, one system at a time.</p>
+      <form class="sub" action="https://chaitanyashahare.substack.com/subscribe" method="get" data-track="hero">
+        <label for="e1">Email address</label><input id="e1" type="email" name="email" placeholder="you@email.com" autocomplete="email" required><button type="submit">Subscribe</button>
+      </form>
+      <div class="note mono">One system a week · free</div>
+    </div>
+    <figure class="plate" style="margin:0">
+      <div class="img"><img src="/images/chaitanya-1200.jpg" alt="Chaitanya Shahare in a snowy mountain valley" width="1200" height="1200" fetchpriority="high"></div>
+      <div class="meta mono"><span>Plate I</span><span>The author</span></div>
+    </figure>
+  </div>
+</div></header>
+
+<section class="s" id="ten"><div class="w">
+  <div class="sh"><span class="mono no">§ 0</span><h2>Me in ten seconds</h2></div>
+  <ol class="tl">
+    <li><span class="y">Before</span><span>Studied mechanical engineering at NIT Srinagar. Taught myself to code on the side.</span></li>
+    <li><span class="y">2022</span><span>Started <a href="https://blog.chaitanyashahare.com/">this blog</a>. 105 posts since, read by people in 200+ countries.</span></li>
+    <li><span class="y">2024</span><span>Google Summer of Code with LLVM: <a href="https://blog.chaitanyashahare.com/posts/llvm-org-website-redesign-gsoc-project-introduction/">redesigned llvm.org</a>.</span></li>
+    <li><span class="y">2025</span><span>Software engineer, building products with a team of humans and AI agents.</span></li>
+    <li><span class="y">Now</span><span>Shipping my own apps with AI and documenting the systems behind them.</span></li>
+  </ol>
+</div></section>
+
+<section class="s" id="contents"><div class="w">
+  <div class="sh"><span class="mono no">§ 1</span><h2>Contents</h2><p>Four manuals. Each one is a set of systems I use and the posts that explain them.</p></div>
+  <ol class="toc">
+    <li><div class="line"><span class="mono no">Manual 01</span><h3>Building with AI agents</h3><span class="dots"></span><span class="mono pg">In progress</span></div>
+      <p class="sum">Claude Code, parallel agents and the harness around them. How one person ships a whole app.</p>
+      <ul><li><a href="https://blog.chaitanyashahare.com/posts/maximise-your-productivity-create-a-schedule-with-chatgpt-and-sync-it-with-google-calendar/">Plan your week with ChatGPT and Google Calendar <span>→</span></a></li><li><a href="https://blog.chaitanyashahare.com/posts/reverse-proxy-from-scratch/">Building a reverse proxy from scratch <span>→</span></a></li></ul></li>
+    <li><div class="line"><span class="mono no">Manual 02</span><h3>Developer workflow</h3><span class="dots"></span><span class="mono pg">40+ entries</span></div>
+      <p class="sum">Neovim, the terminal and a split keyboard, set up so the tools disappear.</p>
+      <ul><li><a href="https://blog.chaitanyashahare.com/posts/what-is-the-leader-key-in-neovim/">The Neovim leader key, explained <span>→</span></a></li><li><a href="https://blog.chaitanyashahare.com/posts/designing-corne-layout/">Designing my Corne keyboard layout <span>→</span></a></li></ul></li>
+    <li><div class="line"><span class="mono no">Manual 03</span><h3>Body</h3><span class="dots"></span><span class="mono pg">In progress</span></div>
+      <p class="sum">Training and eating as a system that runs on a busy engineer's schedule.</p>
+      <ul><li><a href="https://blog.chaitanyashahare.com/posts/the-volume-game/">The volume game <span>→</span></a></li></ul></li>
+    <li><div class="line"><span class="mono no">Manual 04</span><h3>Mind</h3><span class="dots"></span><span class="mono pg">6 entries</span></div>
+      <p class="sum">Discipline, focus and self-coaching, designed instead of hoped for.</p>
+      <ul><li><a href="https://blog.chaitanyashahare.com/posts/discipline-the-art-of-doing-what-you-said-you-would-do/">Discipline: doing what you said you would do <span>→</span></a></li><li><a href="https://blog.chaitanyashahare.com/posts/metacognition-be-your-own-coach/">Metacognition: be your own coach <span>→</span></a></li></ul></li>
+  </ol>
+</div></section>
+
+<section class="s" id="specs"><div class="w">
+  <div class="sh"><span class="mono no">§ 2</span><h2>Spec sheets</h2><p>Things I've built and shipped.</p></div>
+  <div class="specs">
+    <a class="spec" href="https://usesatis.com"><div class="hd mono"><span>Spec 01</span><span>Beta</span></div><h3>Satis</h3><p>A calorie tracker for iPhone. Type a meal the way you'd say it and it logs it.</p><dl><dt>Type</dt><dd>iOS app</dd><dt>Built with</dt><dd>SwiftUI, AI agents</dd><dt>Visit</dt><dd>usesatis.com →</dd></dl></a>
+    <a class="spec" href="https://blog.chaitanyashahare.com/posts/llvm-org-website-redesign-gsoc-project-introduction/"><div class="hd mono"><span>Spec 02</span><span>2024</span></div><h3>llvm.org redesign</h3><p>A new website for one of the largest compiler projects, built as a Google Summer of Code contributor.</p><dl><dt>Type</dt><dd>Open source</dd><dt>Program</dt><dd>GSoC 2024, LLVM</dd><dt>Read</dt><dd>The project story →</dd></dl></a>
+    <a class="spec" href="https://marketplace.visualstudio.com/items?itemName=ChaitanyaShahare.lazygit"><div class="hd mono"><span>Spec 03</span><span>Published</span></div><h3>Lazygit for VS Code</h3><p>Opens lazygit in the main editor pane with one key.</p><dl><dt>Type</dt><dd>VS Code extension</dd><dt>For</dt><dd>Keyboard-first developers</dd><dt>Get</dt><dd>VS Code Marketplace →</dd></dl></a>
+    <a class="spec" href="https://blog.chaitanyashahare.com/posts/bittorrent-choke-algorithm/"><div class="hd mono"><span>Spec 04</span><span>2026</span></div><h3>Bad Peer</h3><p>A BitTorrent client written from scratch to learn how peers trade pieces.</p><dl><dt>Type</dt><dd>From scratch</dd><dt>Topic</dt><dd>Networking, P2P</dd><dt>Read</dt><dd>How it works →</dd></dl></a>
+  </div>
+</div></section>
+
+<section class="s" id="log"><div class="w">
+  <div class="sh"><span class="mono no">§ 3</span><h2>Revision log</h2><p>Latest entries from the blog.</p></div>
+  <ul class="log" id="posts">
+    <li><a href="https://blog.chaitanyashahare.com/posts/the-volume-game/"><time>Jun 2026</time><span class="t">The volume game</span><span class="ar">→</span></a></li>
+    <li><a href="https://blog.chaitanyashahare.com/posts/reverse-proxy-from-scratch/"><time>Jun 2026</time><span class="t">Building a reverse proxy from scratch</span><span class="ar">→</span></a></li>
+    <li><a href="https://blog.chaitanyashahare.com/posts/bittorrent-choke-algorithm/"><time>Jun 2026</time><span class="t">How BitTorrent's choke algorithm works</span><span class="ar">→</span></a></li>
+    <li><a href="https://blog.chaitanyashahare.com/posts/trust-the-process-but-audit-it/"><time>Feb 2026</time><span class="t">Trust the process, but audit it</span><span class="ar">→</span></a></li>
+  </ul>
+</div></section>
+</main>
+
+<section class="close" id="subscribe"><div class="w grid">
+  <div><span class="mono" style="color:#cfc7b6">Weekly revision</span><h2>Get one new system every week</h2></div>
+  <div><p>A short letter: the tool, habit or AI workflow I used that week and how to copy it.</p>
+    <form class="sub" action="https://chaitanyashahare.substack.com/subscribe" method="get" data-track="close"><label for="e2">Email address</label><input id="e2" type="email" name="email" placeholder="you@email.com" autocomplete="email" required><button type="submit">Subscribe</button></form></div>
+</div></section>
+<footer class="colo"><div class="w mono"><span>© 2026 Chaitanya Shahare</span><nav><a href="https://blog.chaitanyashahare.com/">Blog</a><a href="https://chaitanyashahare.substack.com/">Substack</a><a href="https://x.com/ChaiitanyaS">X</a><a href="https://www.instagram.com/chaitanyashahare/">Instagram</a><a href="https://github.com/Chaitanya-Shahare">GitHub</a><a href="https://www.linkedin.com/in/cs03/">LinkedIn</a></nav></div></footer>
+<script src="/home.js" defer></script>
+</body>
+</html>
