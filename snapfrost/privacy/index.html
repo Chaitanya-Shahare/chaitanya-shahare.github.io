@@ -8,12 +8,18 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://chaitanyashahare.com/snapfrost/privacy/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Snapfrost">
 <meta property="og:title" content="Privacy | Snapfrost">
 <meta property="og:description" content="What Snapfrost stores and sends.">
 <meta property="og:url" content="https://chaitanyashahare.com/snapfrost/privacy/">
 <meta property="og:image" content="https://chaitanyashahare.com/snapfrost/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A pane of glass glowing with rainbow colours as it cracks">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy | Snapfrost">
+<meta name="twitter:description" content="What Snapfrost stores and sends.">
+<meta name="twitter:image" content="https://chaitanyashahare.com/snapfrost/assets/social.png">
 <meta name="theme-color" content="#f4b183">
 <link rel="icon" type="image/png" href="/snapfrost/assets/icon-48.png">
 <link rel="apple-touch-icon" href="/snapfrost/assets/icon-180.png">
@@ -22,7 +28,7 @@
 </head>
 <body class="doc">
 <header><a class="mark" href="/snapfrost/"><img src="/snapfrost/assets/icon-180.png" width="40" height="40" alt="">Snapfrost</a></header>
-<main><article><h1>Privacy</h1><p class="date">Updated December 25, 2026</p><p class="draft"><strong>Draft.</strong> This page isn’t finished. We’ll complete it before Snapfrost goes on sale. Details marked “coming soon” are still to be added.</p><p class="lead">The Snapfrost app collects nothing. It has no account, ads or tracking, and it never connects to the internet.</p>
+<main><article><h1>Privacy</h1><p class="date">Updated December 27, 2026</p><p class="draft"><strong>Draft.</strong> This page is still being reviewed. We’ll finish it before Snapfrost goes on sale.</p><p class="lead">The Snapfrost app collects nothing. It has no account, ads or tracking, and it never connects to the internet.</p>
 <p>This covers the Snapfrost app and its pages at chaitanyashahare.com/snapfrost, run by Chaitanya Shahare (“we”).</p>
 <h2>What the app uses</h2>
 <ul>
@@ -36,7 +42,14 @@
 <h2>Buying</h2>
 <p>Apple sells the app and handles your payment under <a href="https://www.apple.com/legal/privacy/">its own privacy policy</a>. Apple gives us sales totals, not your name or card. If you’ve chosen to share crash reports with app developers in your device settings, Apple may pass those to us too.</p>
 <h2>These web pages</h2>
-<p>These Snapfrost pages set no cookies and have no analytics. The rest of chaitanyashahare.com uses PostHog.</p>
+<p>These Snapfrost pages count visits with PostHog (PostHog, Inc.), on its servers in the United States. We use the counts only to see how many people visit and what they click.</p>
+<ul>
+<li><strong>What is sent:</strong> the page you opened, the website you came from, any campaign tag in the link, and whether you’re on a phone, tablet or computer. Also when you click the App Store button or play a video. Never anything you type.</li>
+<li><strong>Your IP address:</strong> PostHog receives it, as with any web request, uses it to work out your approximate location, and may keep it with the visit.</li>
+<li><strong>Not used for this:</strong> cookies, browser storage and screen recordings. Each page you open gets a new random number, so we can’t recognize you when you come back.</li>
+<li><strong>To opt out:</strong> turn on Do Not Track or Global Privacy Control in your browser, and these pages send PostHog nothing. A content blocker works too.</li>
+</ul>
+<p>PostHog explains how it handles data in <a href="https://posthog.com/privacy">its privacy policy</a>. The home page of chaitanyashahare.com is separate: it also uses PostHog, with cookies.</p>
 <p>The pages are hosted by GitHub Pages (GitHub, Inc.), which may log technical details such as your IP address under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
 <h2>Emails, and your rights</h2>
 <p>If you write to us, we use your message to answer you and delete it when we no longer need it. You may have the right to see, correct or delete personal data we hold, and to complain to your data protection authority.</p>
@@ -44,5 +57,33 @@
 <p>Chaitanya Shahare, Mumbai, India. Email: <a href="mailto:shaharechaitanya3@gmail.com">shaharechaitanya3@gmail.com</a></p>
 </article></main>
 <footer><nav aria-label="Help and legal"><a href="/snapfrost/support/">Support (draft)</a><a href="/snapfrost/privacy/">Privacy (draft)</a></nav><p>App Store, iPhone, iPad and Apple Pencil are trademarks of Apple Inc.</p></footer>
+<script>(function client(c) {
+const n = navigator, ua = n.userAgent;
+const off = n.doNotTrack === '1' || window.doNotTrack === '1' || n.globalPrivacyControl === true
+|| (!c.test && (location.hostname !== c.host || /bot|crawl|spider|headless|lighthouse/i.test(ua)));
+const hex = (Date.now().toString(16).padStart(12, '0') + '7' + [...crypto.getRandomValues(new Uint8Array(10))].map((b) => b.toString(16).padStart(2, '0')).join('')).slice(0, 32);
+const id = [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), 'a' + hex.slice(17, 20), hex.slice(20)].join('-');
+const tags = [...new URLSearchParams(location.search)].filter(([k]) => /^utm_(source|medium|campaign|content|term)$/.test(k));
+let from = '';
+try { from = new URL(document.referrer).origin; } catch { /* opened directly */ }
+const base = {
+product: c.product, $process_person_profile: false, $session_id: id, $host: location.host, $pathname: location.pathname,
+$current_url: location.origin + location.pathname + (tags.length ? '?' + new URLSearchParams(tags) : ''),
+$referrer: from || '$direct', $referring_domain: from ? new URL(from).host : '$direct',
+$device_type: /iPad|Tablet/.test(ua) || (/Macintosh/.test(ua) && n.maxTouchPoints > 1) ? 'Tablet' : /Mobi|iPhone|Android/.test(ua) ? 'Mobile' : 'Desktop',
+...Object.fromEntries(tags), ...(c.test ? { test: true } : {}),
+};
+const send = (event, more) => {
+if (off || n.onLine === false) return;
+fetch(c.to, { method: 'POST', body: JSON.stringify({ api_key: c.key, event, distinct_id: id, properties: { ...base, ...more } }), keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => {});
+};
+window.siteEvent = send;
+if (document.prerendering) document.addEventListener('prerenderingchange', () => send('$pageview'), { once: true });
+else send('$pageview');
+for (const type of ['click', 'submit']) document.addEventListener(type, (e) => {
+const el = e.target.closest?.('[data-track]');
+if (el && (el.tagName === 'FORM') === (type === 'submit')) send(el.dataset.track);
+});
+})({"key":"phc_wKiSc4RYHcLmq46VWmUdiaGoZJfYGLhtRUCRTDrdFtag","to":"https://us.i.posthog.com/i/v0/e/","product":"snapfrost","host":"chaitanyashahare.com","test":false});</script>
 </body>
 </html>

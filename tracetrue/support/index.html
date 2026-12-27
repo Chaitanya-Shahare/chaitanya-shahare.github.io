@@ -17,6 +17,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The TraceTrue rose stencil on a white sheet, next to the words Photo to true-size tattoo stencil.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Support | TraceTrue">
+<meta name="twitter:description" content="Help with TraceTrue: printing, plans, restoring purchases and deleting your data.">
+<meta name="twitter:image" content="https://chaitanyashahare.com/tracetrue/assets/social.png">
 <meta name="theme-color" content="#f6dc4e">
 <link rel="icon" type="image/png" href="/tracetrue/assets/icon-48.png">
 <link rel="apple-touch-icon" href="/tracetrue/assets/icon-180.png">
@@ -30,7 +33,7 @@
   <a class="mark" href="/tracetrue/">TraceTrue</a>
   <nav aria-label="Main"><a href="/tracetrue/#size">Print size</a><a href="/tracetrue/#results">Results</a><a href="/tracetrue/#pricing">Pricing</a><a href="/tracetrue/#questions">Questions</a></nav>
 </div></header>
-<main id="main" tabindex="-1"><article class="wrap prose"><h1>Support</h1><p class="note">Updated December 25, 2026</p><p class="draft"><strong>Draft.</strong> This page isn’t finished. We’ll complete it before TraceTrue goes on sale. Details marked “coming soon” are still to be added.</p><p class="lead">Email <a href="mailto:shaharechaitanya3@gmail.com">shaharechaitanya3@gmail.com</a>. Tell us your device, its iOS version and what you were doing. A screenshot helps, but please leave out client photos.</p>
+<main id="main" tabindex="-1"><article class="wrap prose"><h1>Support</h1><p class="note">Updated December 25, 2026</p><p class="draft"><strong>Draft.</strong> This page is still being reviewed. We’ll finish it before TraceTrue goes on sale.</p><p class="lead">Email <a href="mailto:shaharechaitanya3@gmail.com">shaharechaitanya3@gmail.com</a>. Tell us your device, its iOS version and what you were doing. A screenshot helps, but please leave out client photos.</p>
 
 <h2>My stencil printed at the wrong size</h2>
 <p>Measure the small ruler printed on the page. It should be 1 inch, or 5 cm. If it isn’t, set Scaling to 100% in the print options and turn off any “fit to page” setting. <a href="/tracetrue/guides/print-tattoo-stencil-true-size/">The full guide has more fixes</a>.</p>
@@ -64,6 +67,34 @@
   <nav aria-label="Footer"><a href="/tracetrue/guides/print-tattoo-stencil-true-size/">How to print a tattoo stencil at the right size</a><a href="/tracetrue/support/">Support (draft)</a><a href="/tracetrue/privacy/">Privacy (draft)</a><a href="/tracetrue/terms/">Terms (draft)</a></nav>
   <p class="credits">Pictures: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_deep_red_rose_with_raindrops.jpg">Rose photo</a> by Kaushlendrapathe (CC0), <a href="https://commons.wikimedia.org/wiki/File:Japanese_peony_pivoine_JdP.jpg">Peony photo</a> by Jebulon (CC0), <a href="https://commons.wikimedia.org/wiki/File:Beschrijving_en_schrijfvoorbeeld_van_de_Textur_Letter,_BI-1885-1327-78(V).jpg">Blackletter sheet</a> by Rijksmuseum (CC0), <a href="https://commons.wikimedia.org/wiki/File:Tandem_arrangement_scheme.png">Carriage drawing</a> by Pearson Scott Foresman (public domain). App Store, AirPrint, Apple Pencil, iPad and iPhone are trademarks of Apple Inc.</p>
 </div></footer>
+<script>(function client(c) {
+const n = navigator, ua = n.userAgent;
+const off = n.doNotTrack === '1' || window.doNotTrack === '1' || n.globalPrivacyControl === true
+|| (!c.test && (location.hostname !== c.host || /bot|crawl|spider|headless|lighthouse/i.test(ua)));
+const hex = (Date.now().toString(16).padStart(12, '0') + '7' + [...crypto.getRandomValues(new Uint8Array(10))].map((b) => b.toString(16).padStart(2, '0')).join('')).slice(0, 32);
+const id = [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), 'a' + hex.slice(17, 20), hex.slice(20)].join('-');
+const tags = [...new URLSearchParams(location.search)].filter(([k]) => /^utm_(source|medium|campaign|content|term)$/.test(k));
+let from = '';
+try { from = new URL(document.referrer).origin; } catch { /* opened directly */ }
+const base = {
+product: c.product, $process_person_profile: false, $session_id: id, $host: location.host, $pathname: location.pathname,
+$current_url: location.origin + location.pathname + (tags.length ? '?' + new URLSearchParams(tags) : ''),
+$referrer: from || '$direct', $referring_domain: from ? new URL(from).host : '$direct',
+$device_type: /iPad|Tablet/.test(ua) || (/Macintosh/.test(ua) && n.maxTouchPoints > 1) ? 'Tablet' : /Mobi|iPhone|Android/.test(ua) ? 'Mobile' : 'Desktop',
+...Object.fromEntries(tags), ...(c.test ? { test: true } : {}),
+};
+const send = (event, more) => {
+if (off || n.onLine === false) return;
+fetch(c.to, { method: 'POST', body: JSON.stringify({ api_key: c.key, event, distinct_id: id, properties: { ...base, ...more } }), keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => {});
+};
+window.siteEvent = send;
+if (document.prerendering) document.addEventListener('prerenderingchange', () => send('$pageview'), { once: true });
+else send('$pageview');
+for (const type of ['click', 'submit']) document.addEventListener(type, (e) => {
+const el = e.target.closest?.('[data-track]');
+if (el && (el.tagName === 'FORM') === (type === 'submit')) send(el.dataset.track);
+});
+})({"key":"phc_wKiSc4RYHcLmq46VWmUdiaGoZJfYGLhtRUCRTDrdFtag","to":"https://us.i.posthog.com/i/v0/e/","product":"tracetrue","host":"chaitanyashahare.com","test":false});</script>
 
 </body>
 </html>
