@@ -1,1 +1,9 @@
 User-agent: *
+Allow: /
+
+Sitemap: https://chaitanyashahare.com/sitemap.xml
+Sitemap: https://chaitanyashahare.com/tracetrue/sitemap.xml
+Sitemap: https://chaitanyashahare.com/tiltcup/sitemap.xml
+Sitemap: https://chaitanyashahare.com/snapfrost/sitemap.xml
+Sitemap: https://chaitanyashahare.com/pagemender/sitemap.xml
+Sitemap: https://chaitanyashahare.com/brass-heavens/sitemap.xml

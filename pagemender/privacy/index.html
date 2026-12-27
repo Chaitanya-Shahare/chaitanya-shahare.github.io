@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://us.i.posthog.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy | Pagemender</title>
 <meta name="description" content="Your files never leave your computer. What these pages do and don’t send.">
@@ -10,12 +10,18 @@
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://chaitanyashahare.com/pagemender/privacy/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Pagemender">
 <meta property="og:title" content="Privacy | Pagemender">
 <meta property="og:description" content="Your files never leave your computer. What these pages do and don’t send.">
 <meta property="og:url" content="https://chaitanyashahare.com/pagemender/privacy/">
 <meta property="og:image" content="https://chaitanyashahare.com/pagemender/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A worksheet with an old store link circled in red pen">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy | Pagemender">
+<meta name="twitter:description" content="Your files never leave your computer. What these pages do and don’t send.">
+<meta name="twitter:image" content="https://chaitanyashahare.com/pagemender/assets/social.png">
 <meta name="theme-color" content="#f1f6fc">
 <link rel="icon" type="image/svg+xml" href="/pagemender/assets/icon.svg">
 <link rel="apple-touch-icon" href="/pagemender/assets/icon-180.png">
@@ -25,30 +31,38 @@
 <body class="doc" data-state="start">
 <header><a class="mark" href="/pagemender/"><img src="/pagemender/assets/icon.svg" width="34" height="34" alt="">Pagemender</a>
 <nav aria-label="Guides"><a href="/pagemender/guides/change-old-links/">Change old links</a><a href="/pagemender/guides/moving-checklist/">Moving checklist</a></nav></header>
-<main><article><h1>Privacy</h1><p class="date">Updated December 25, 2026</p><p class="draft"><strong>Draft.</strong> This page isn’t finished. We’ll complete it before Pagemender is announced. Details marked “coming soon” are still to be added.</p><p class="lead">Your files never leave your computer. Pagemender reads them inside your browser. There is no upload, and no server of ours that could receive them.</p>
+<main><article><h1>Privacy</h1><p class="date">Updated December 27, 2026</p><p class="draft"><strong>Draft.</strong> This page is still being reviewed. We’ll finish it before Pagemender is announced.</p><p class="lead">Your files never leave your computer. Pagemender reads them inside your browser. There is no upload, and no server of ours that could receive them.</p>
 <p>This covers the Pagemender pages at chaitanyashahare.com/pagemender, run by Chaitanya Shahare (“we”).</p>
 <h2>Your files</h2>
 <p>When you pick a folder, your browser lets this page read those files until you close or reload it. The page can’t change them. File names, contents, what you typed under “What to look for” and the report stay in this browser tab. We don’t save them, and they’re gone when you close it. The CSV is saved only if you download it.</p>
 <h2>How to check</h2>
 <ul>
 <li><strong>Turn off your Wi-Fi.</strong> Load the page, wait for “Ready” under “Your files stay on your computer”, go offline, then scan.</li>
-<li><strong>Watch the network.</strong> In Chrome or Edge press F12, open the Network tab, then scan. No request carries your files. A few Chinese, Japanese and Korean PDFs make the page load one extra file of character tables from this site.</li>
-<li><strong>Read the lock.</strong> View the page source and find <code>Content-Security-Policy</code>. The <code>connect-src</code> part lists every address your browser will let this page contact.</li>
+<li><strong>Watch the network.</strong> In Chrome or Edge press F12, open the Network tab, then scan. No request carries your files. When the scan ends you may see one to PostHog. Open it to read what it says. A few Chinese, Japanese and Korean PDFs make the page load one extra file of character tables from this site.</li>
+<li><strong>Read the lock.</strong> View the page source and find <code>Content-Security-Policy</code>. The <code>connect-src</code> part lists every address your browser will let this page contact: this site and PostHog, which counts visits (below).</li>
 </ul>
-<h2>Counting</h2>
-<p>We don’t count visits, scans or clicks. These pages have no analytics.</p>
+<h2>Counting visits</h2>
+<p>These Pagemender pages count visits with PostHog (PostHog, Inc.), on its servers in the United States. We use the counts only to see how many people visit and what they click.</p>
+<ul>
+<li><strong>What is sent:</strong> the page you opened, the website you came from, any campaign tag in the link, and whether you’re on a phone, tablet or computer. Also when you try the samples, when you press the button asking for the paid fixer, and when a scan of your own files finishes, with a rough number of files (1 to 9, 10 to 49, 50 to 199, or 200 and more). Never file names, contents, links or results. Never anything you type.</li>
+<li><strong>Your IP address:</strong> PostHog receives it, as with any web request, uses it to work out your approximate location, and may keep it with the visit.</li>
+<li><strong>Not used for this:</strong> cookies, browser storage and screen recordings. Each page you open gets a new random number, so we can’t recognize you when you come back.</li>
+<li><strong>To opt out:</strong> turn on Do Not Track or Global Privacy Control in your browser, and these pages send PostHog nothing. A content blocker works too.</li>
+</ul>
+<p>PostHog explains how it handles data in <a href="https://posthog.com/privacy">its privacy policy</a>. The home page of chaitanyashahare.com is separate: it also uses PostHog, with cookies.</p>
 <h2>Asking for the paid fixer</h2>
 <p>If you email us to say you want the paid fixer, we keep your address to tell you when it’s ready, and for nothing else.</p>
 <h2>What’s stored in your browser</h2>
 <p>A copy of these pages and the scanner’s own code, so it works offline. It holds nothing about you or your files. Clearing this site’s data in your browser removes it. These pages set no cookies.</p>
 <h2>The rest of the site</h2>
-<p>This page is about the Pagemender pages only. The home page of chaitanyashahare.com is separate and uses PostHog.</p>
+<p>This page is about the Pagemender pages only.</p>
 <p>The pages are hosted by GitHub Pages (GitHub, Inc.), which may log technical details such as your IP address under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
 <h2>Your rights, and contact</h2>
 <p>If you write to us, we use your message to answer you and delete it when we no longer need it. You may have the right to see, correct or delete personal data we hold, and to complain to your data protection authority. Chaitanya Shahare, India. Email: <a href="mailto:shaharechaitanya3@gmail.com">shaharechaitanya3@gmail.com</a></p>
 </article></main>
 <footer><p>Not affiliated with, endorsed by or connected to Teachers Pay Teachers or any other marketplace. We never log in to one or read from one.</p>
 <nav aria-label="About"><a href="/pagemender/support/">Support (draft)</a><a href="/pagemender/privacy/">Privacy (draft)</a><a href="/pagemender/terms/">Terms (draft)</a><a href="/pagemender/assets/licenses.txt">Licenses</a></nav></footer>
+<script src="/pagemender/assets/visits.b2d18f40.js" defer></script>
 
 </body>
 </html>

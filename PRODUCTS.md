@@ -11,7 +11,7 @@ Each product lives in its own folder and appears at `chaitanyashahare.com/<produ
 4. **Look at it:** `python3 -m http.server 4173`, then open `http://localhost:4173/<product>/` at phone and desktop widths.
 5. **Open a pull request against `hugoSite`.** Merging it publishes the page. GitHub Pages has no pull request previews, so put screenshots in the pull request.
 
-Step 3 moves links and pictures under `/<product>/`, labels links to draft pages, and stops if a link is broken, a stand-in address is left, or a page isn't hidden from search. Any static page works if it has an `index.html` and a canonical link.
+Step 3 moves links and pictures under `/<product>/`, labels links to draft pages, and stops if a link is broken, a stand-in address is left, or a draft page isn't hidden from search. The home page and guides can be open to search before the legal pages are approved. Any static page works if it has an `index.html` and a canonical link.
 
 To update a page, repeat steps 2 to 5. Don't edit the files in `<product>/` by hand: they are replaced each time.
 
@@ -19,7 +19,7 @@ To update a page, repeat steps 2 to 5. Don't edit the files in `<product>/` by h
 
 1. Fill in the kit's gaps and read its legal pages.
 2. Run `node site/build.mjs --publish`, then step 3 with `--live` at the end. Both stop if anything is still a draft.
-3. Add the `Sitemap:` line that step 3 prints to `robots.txt`.
+3. Check that the `Sitemap:` line step 3 prints is in `robots.txt`.
 
 ## Addresses for the app
 
@@ -35,5 +35,5 @@ Keep the slash at the end. Don't rename a folder after an app ships, because the
 ## Limits
 
 - `404.html` and `robots.txt` only work at the top of the site, so a product's own copies are left out.
-- Every product shares one web address, so they also share cookies and browser storage with the home page, which uses PostHog. A product's privacy page should describe its own pages, not the whole site.
+- Every product shares one web address, so they also share cookies and browser storage with the home page, which uses PostHog. The product pages count visits in the same PostHog project, but without cookies or storage (`site/analytics.mjs` in each kit). A product's privacy page should describe its own pages, not the whole site.
 - Hidden from search still means anyone with the link can open the page, and this repository is public.

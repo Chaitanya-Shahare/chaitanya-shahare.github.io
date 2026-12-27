@@ -1,5 +1,5 @@
 // Copies a product's built landing page into /<product>/ on this site. No packages, needs Node 18 or later.
-//   node _tools/add-product.mjs <product> <folder with the built page>          preview: every page must be noindex
+//   node _tools/add-product.mjs <product> <folder with the built page>          preview: drafts must be noindex, finished pages may be open to search
 //   node _tools/add-product.mjs <product> <folder with the built page> --live   the public version: no drafts or gaps allowed
 // Kits build for their own domain ("/assets/…"). This moves those links under /<product>/ and checks nothing was missed.
 // Folders starting with _ are never published by GitHub Pages, so this file stays private to the repository.
@@ -59,11 +59,11 @@ for (const f of files.filter((x) => ['.html', '.css', '.js', '.xml'].includes(ex
   if (/your-domain\.example|localhost/.test(text)) problems.push(`${name} still has a stand-in address`);
   if (isPage(f)) {
     const hidden = /<meta name="robots" content="noindex/.test(text);
-    if (!live && !hidden) problems.push(`${name} has no noindex. Use the kit's normal build, or --live if this is the public version`);
+    if (!live && !hidden && isDraft(text)) problems.push(`${name} is a draft that search engines could list. It needs noindex`);
     if (live && isDraft(text)) problems.push(`${name} is still a draft or has gaps`);
     if (!/<link rel="canonical"/.test(text)) problems.push(`${name} has no canonical link`);
   }
 }
 if (problems.length) stop(`Fix these in the kit, or here:\n${problems.map((p) => `  - ${p}`).join('\n')}\n${product}/ was written so you can look, but don't commit it.`);
-console.log(`Added ${product}/ (${files.filter(isPage).length} pages, ${(files.reduce((n, f) => n + statSync(f).size, 0) / 1e6).toFixed(1)} MB, ${live ? 'public' : 'hidden from search'}).`);
-if (live) console.log(`Now add this line to robots.txt:\nSitemap: ${HOST}${base}/sitemap.xml`);
+console.log(`Added ${product}/ (${files.filter(isPage).length} pages, ${(files.reduce((n, f) => n + statSync(f).size, 0) / 1e6).toFixed(1)} MB, ${files.filter((f) => isPage(f) && !/<meta name="robots" content="noindex/.test(readFileSync(f, 'utf8'))).length} open to search).`);
+if (existsSync(join(out, 'sitemap.xml')) && /<loc>/.test(readFileSync(join(out, 'sitemap.xml'), 'utf8'))) console.log(`robots.txt needs this line, if it isn't there yet:\nSitemap: ${HOST}${base}/sitemap.xml`);
