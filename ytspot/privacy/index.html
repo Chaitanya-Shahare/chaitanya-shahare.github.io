@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(/iPhone|iPad|Android|Mobi/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.documentElement.dataset.device='phone'</script>
+<title>Privacy | ytspot</title>
+<meta name="description" content="What ytspot’s web pages count, and what the app connects to.">
+<meta name="theme-color" content="#297da4">
+<link rel="canonical" href="https://chaitanyashahare.com/ytspot/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ytspot">
+<meta property="og:title" content="Privacy | ytspot">
+<meta property="og:description" content="What ytspot’s web pages count, and what the app connects to.">
+<meta property="og:url" content="https://chaitanyashahare.com/ytspot/privacy/">
+<meta property="og:image" content="https://chaitanyashahare.com/ytspot/assets/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ytspot on a Mac, showing a song’s lyrics with the current line lit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy | ytspot">
+<meta name="twitter:description" content="What ytspot’s web pages count, and what the app connects to.">
+<meta name="twitter:image" content="https://chaitanyashahare.com/ytspot/assets/social.jpg">
+<link rel="icon" type="image/png" href="../assets/icon-48.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preload" href="../assets/figtree-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/figtree-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face { font-family: Figtree; src: url(../assets/figtree-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }@font-face { font-family: Figtree; src: url(../assets/figtree-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }@font-face { font-family: Figtree; src: url(../assets/figtree-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }@property --song { syntax: '<color>'; inherits: true; initial-value: #297da4; }:root { --song: #297da4; --bg: #fff; --ink: #000; --soft: #525252; --line: #dcdcdc; --cap: #fff; --cap-edge: #bdbdbd; color-scheme: light; transition: --song .7s; }:root[data-song='1'] { --song: #a8644b; }:root[data-song='2'] { --song: #507a9a; }@media (prefers-color-scheme: dark) { :root { --bg: #000; --ink: #fff; --soft: #b3b3b3; --line: #333; --cap: #242424; --cap-edge: #4d4d4d; color-scheme: dark; } }* { box-sizing: border-box; margin: 0; }html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }body { font: 500 1.125rem/1.55 Figtree, system-ui, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }a:hover { text-decoration-thickness: 2px; }button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 6px; }ul, ol { padding: 0; list-style: none; }.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }.wrap { width: min(1240px, 100% - 2 * clamp(20px, 4.5vw, 64px)); margin-inline: auto; }.song { background: var(--song); color: #fff; }h1, h2, h3 { font-weight: 800; text-wrap: balance; }h2 { font-size: clamp(2.125rem, 4.4vw, 3.75rem); line-height: 1.04; letter-spacing: -.03em; }p { text-wrap: pretty; }header { background: var(--song); color: #fff; }header .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 20px; }.mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.375rem; letter-spacing: -.03em; text-decoration: none; }.mark img { border-radius: 9px; }header nav { display: flex; gap: 24px; font-size: 1rem; font-weight: 700; }header nav a { padding-block: 8px; text-decoration: none; }header nav a:hover { text-decoration: underline; }.hero { padding: clamp(20px, 3.4vw, 48px) 0 clamp(48px, 6vw, 88px); }.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 32px 56px; align-items: end; }h1 { font-size: clamp(2.5rem, 6vw, 5.5rem); line-height: 1.02; letter-spacing: -.04em; }h1 span { display: block; }.pitch .fine { font-size: .9375rem; margin-top: 12px; }.get { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 26px; margin-top: 22px; border-radius: 14px; background: #000; color: #fff; font-weight: 700; font-size: 1.125rem; text-decoration: none; transition: transform .15s; }.get:hover { transform: translateY(-2px); }.get:active { transform: scale(.98); }.get:focus-visible, .cmd button:focus-visible { outline-color: #fff; border-radius: 14px; }.alt { display: inline-block; margin: 22px 0 0 18px; padding-block: 8px; font-weight: 700; }.on-phone, .send { display: none; }[data-device=phone] .on-phone { display: inline-flex; }[data-device=phone] .on-mac { display: none; }[data-device=phone] .send { display: block; }.player { margin-top: clamp(32px, 4vw, 56px); }.window { display: block; border-radius: clamp(10px, 1.2vw, 16px); overflow: hidden; background: #000; }.window > * { display: block; width: 100%; height: auto; }.hero .window { box-shadow: 0 24px 48px -28px rgb(0 0 0 / .6); }figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 18px; font-size: 1rem; }.round { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: #fff; color: #000; }.round:focus-visible { border-radius: 50%; }.round svg { fill: currentColor; }.i-play, [data-film=off] .i-pause { display: none; }[data-film=off] .i-play { display: block; }.songs { display: flex; flex-wrap: wrap; gap: 0 20px; }.songs button { min-height: 44px; padding: 0; font-weight: 700; color: #000; transition: color .3s; }.songs button[aria-pressed=true] { color: #fff; }.songs button:hover { text-decoration: underline; text-underline-offset: .25em; }.keys-hint { margin-left: auto; }[data-film=off] .keys-hint { visibility: hidden; }kbd { display: inline-grid; place-items: center; min-width: 2.25em; height: 2.25em; padding: 0 .5em; border-radius: 7px; background: var(--cap); color: var(--ink); border: 1px solid var(--cap-edge); border-bottom-width: 4px; font: 700 1rem/1 Figtree, system-ui, sans-serif; }.keys-hint kbd { background: #fff; color: #000; border-color: #000; font-size: .8125rem; margin-inline: 2px; border-radius: 6px; border-bottom-width: 3px; }kbd.down { background: var(--song); color: #fff; border-color: var(--song); border-bottom-width: 1px; transform: translateY(3px); }.plain { padding-block: clamp(72px, 10vw, 144px); }.plain + .plain { padding-top: 0; }.two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(40px, 7vw, 112px); align-items: start; }.say p, .split p { color: var(--soft); max-width: 60ch; }.say p { margin-top: 20px; }.say .try { color: var(--ink); font-weight: 700; }table { width: 100%; border-collapse: collapse; }th { text-align: left; font-weight: 700; }thead th { color: var(--soft); font-weight: 500; font-size: 1rem; padding-bottom: 12px; }tbody th, td { border-top: 1px solid var(--line); height: 64px; padding: 6px 12px 6px 0; }td { white-space: nowrap; }td kbd + kbd { margin-left: 5px; }.then { margin-inline: 8px; color: var(--soft); font-size: 1rem; }.verse { padding-block: clamp(80px, 12vw, 176px); }.verse li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); gap: 10px 56px; align-items: center; padding-block: clamp(20px, 2.4vw, 34px); transition: color .35s; }.verse h3 { font-size: clamp(2.25rem, 5.4vw, 4.75rem); line-height: 1.02; letter-spacing: -.04em; transition: opacity .35s; }.verse .next { color: #000; }.verse .sung h3 { opacity: .8; }.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px clamp(40px, 7vw, 112px); align-items: start; margin-bottom: clamp(36px, 4.5vw, 64px); }.split p { padding-top: .35em; }.steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px clamp(24px, 4vw, 56px); }.steps li { counter-increment: s; border-top: 3px solid var(--ink); padding-top: 18px; }.steps h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; }.steps h3::before { content: counter(s) '. '; }.steps p { color: var(--soft); margin-top: 8px; }dl { display: grid; grid-template-columns: 1fr 1fr; gap: 44px clamp(40px, 7vw, 112px); margin-top: clamp(36px, 4.5vw, 64px); }dt { font-weight: 800; font-size: 1.375rem; line-height: 1.25; letter-spacing: -.02em; }dd { color: var(--soft); margin-top: 8px; max-width: 58ch; }.install { padding-block: clamp(72px, 9vw, 136px); }.install h2 { font-size: clamp(2.75rem, 9vw, 8rem); line-height: .98; letter-spacing: -.045em; }.send { margin-top: 28px; }.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(40px, 6vw, 88px); margin-top: clamp(36px, 5vw, 72px); }.ways > div { min-width: 0; scroll-margin-top: 32px; }.ways h3 { font-size: 1.625rem; letter-spacing: -.02em; margin-bottom: 8px; }.ways ol { counter-reset: w; }.ways ol li { counter-increment: w; position: relative; padding-left: 1.75em; margin-top: 12px; }.ways ol li::before { content: counter(w) '.'; position: absolute; left: 0; font-weight: 800; }.ways a { font-weight: 700; }.cmd { display: flex; align-items: stretch; margin-top: 16px; border-radius: 14px; background: #000; overflow: hidden; }.cmd code { flex: 1; min-width: 0; padding: 16px 0 16px 18px; font: 500 .8125rem/1.6 ui-monospace, 'SF Mono', Menlo, monospace; overflow-wrap: anywhere; }.cmd button { flex: none; min-width: 92px; padding: 0 18px; font-weight: 700; font-size: 1rem; }.cmd button:hover { text-decoration: underline; text-underline-offset: .2em; }.cmd button:focus-visible { outline-offset: -5px; }footer { padding-block: 40px 56px; font-size: 1rem; }footer nav { display: flex; flex-wrap: wrap; gap: 4px 28px; font-weight: 700; }footer nav a { padding-block: 8px; }footer p { color: var(--soft); max-width: 78ch; margin-top: 14px; font-size: .9375rem; }.doc main { padding-block: clamp(48px, 7vw, 96px); }.doc article { max-width: 68ch; }.doc h1 { font-size: clamp(2.5rem, 6vw, 4rem); }.doc h2 { font-size: 1.5rem; letter-spacing: -.02em; margin-top: 40px; }.doc p, .doc article ul { margin-top: 14px; }.doc article ul { list-style: disc; padding-left: 1.2em; }.doc li { margin-top: 8px; }.doc .date { color: var(--soft); }@media (max-width: 900px) {.top, .two, .split, .ways, dl, .verse li { grid-template-columns: minmax(0, 1fr); }.pitch, .verse p { max-width: 34em; }.keys-hint { margin-left: 0; flex-basis: 100%; }}@media (hover: none) { .keys-hint, .try { display: none; } }@media (max-width: 700px) {body { font-size: 1.0625rem; }h1 { font-size: clamp(1.75rem, 9.5vw, 4.25rem); }.steps { grid-template-columns: 1fr; }.get { width: 100%; }.on-mac.alt { width: auto; margin: 10px 0 0; }.fine { text-align: center; }.hero .window video { aspect-ratio: 645 / 800; object-fit: cover; object-position: 43% 0; }table { font-size: 1rem; }thead th:first-child { width: 36%; }tbody th { line-height: 1.25; }td { padding-right: 6px; }kbd { font-size: .8125rem; border-radius: 6px; border-bottom-width: 3px; }td kbd + kbd { margin-left: 3px; }.then { margin-inline: 4px; font-size: .875rem; }figcaption { flex-wrap: nowrap; align-items: flex-start; }.cmd { flex-direction: column; }.cmd code { padding: 16px 18px 6px; }.cmd button { min-height: 48px; text-align: left; }}@media (prefers-reduced-motion: no-preference) {h1 span { animation: sing .5s both; }h1 span:nth-child(1) { animation-delay: .15s; }h1 span:nth-child(2) { animation-delay: .75s; }h1 span:nth-child(3) { animation-delay: 1.35s; }@keyframes sing { from { color: #000; } }}@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, :root { transition: none !important; } }@media (forced-colors: active) { kbd.down { outline: 3px solid Highlight; } }</style>
+</head>
+<body class="doc">
+<header><div class="wrap"><a class="mark" href="../"><img src="../assets/icon-180.png" width="40" height="40" alt="">ytspot</a><nav aria-label="Main"><a href="../#install">Install</a><a data-track="github_click" href="https://github.com/Chaitanya-Shahare/ytspot">GitHub</a></nav></div></header>
+<main class="wrap"><article><h1>Privacy</h1><p class="date">Updated December 29, 2026</p><p class="lead">This page covers ytspot’s web pages at chaitanyashahare.com/ytspot and, briefly, the app.</p>
+<h2>These web pages</h2>
+<p>These ytspot pages count visits with PostHog (PostHog, Inc.), on its servers in the United States. We use the counts only to see how many people visit and what they click.</p>
+<ul>
+<li><strong>What is sent:</strong> the page you opened, the website you came from, any campaign tag in the link, and whether you’re on a phone, tablet or computer. Also when you click a download, copy, send or GitHub button. Never anything you type.</li>
+<li><strong>Your IP address:</strong> PostHog receives it, as with any web request, uses it to work out your approximate location, and may keep it with the visit.</li>
+<li><strong>Not used for this:</strong> cookies, browser storage and screen recordings. Each page you open gets a new random number, so we can’t recognize you when you come back.</li>
+<li><strong>To opt out:</strong> turn on Do Not Track or Global Privacy Control in your browser, and these pages send PostHog nothing. A content blocker works too.</li>
+</ul>
+<p>PostHog explains how it handles data in <a href="https://posthog.com/privacy">its privacy policy</a>. The home page of chaitanyashahare.com is separate: it also uses PostHog, with cookies.</p>
+<p>The pages are hosted by GitHub Pages, which may log technical details such as your IP address under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
+<h2>The app</h2>
+<p>The ytspot app has no analytics and no server of its own. Your sign-in is saved on your Mac. The app connects to YouTube Music, to LRCLIB for lyrics, to GitHub to check for updates, and to Spotify only while you import from it. Those services handle what they receive under their own policies.</p>
+<h2>Contact</h2>
+<p>Chaitanya Shahare, <a href="mailto:shaharechaitanya3@gmail.com">shaharechaitanya3@gmail.com</a>, India.</p>
+</article></main>
+<footer><div class="wrap"><nav aria-label="More"><a data-track="github_click" href="https://github.com/Chaitanya-Shahare/ytspot">Source on GitHub</a><a href="https://github.com/Chaitanya-Shahare/ytspot/issues">Report a problem</a><a href="../privacy/">Privacy</a></nav>
+<p>ytspot is an independent, unofficial project. It is not affiliated with, endorsed by or sponsored by YouTube, Google or Spotify. Their names are trademarks of their owners. The songs in the pictures are traditional; the recordings and covers belong to their artists.</p></div></footer>
+<script>(function client(c) {
+const n = navigator, ua = n.userAgent;
+const off = n.doNotTrack === '1' || window.doNotTrack === '1' || n.globalPrivacyControl === true
+|| (!c.test && (location.hostname !== c.host || /bot|crawl|spider|headless|lighthouse/i.test(ua)));
+const hex = (Date.now().toString(16).padStart(12, '0') + '7' + [...crypto.getRandomValues(new Uint8Array(10))].map((b) => b.toString(16).padStart(2, '0')).join('')).slice(0, 32);
+const id = [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), 'a' + hex.slice(17, 20), hex.slice(20)].join('-');
+const tags = [...new URLSearchParams(location.search)].filter(([k]) => /^utm_(source|medium|campaign|content|term)$/.test(k));
+let from = '';
+try { from = new URL(document.referrer).origin; } catch { /* opened directly */ }
+const base = {
+product: c.product, $process_person_profile: false, $session_id: id, $host: location.host, $pathname: location.pathname,
+$current_url: location.origin + location.pathname + (tags.length ? '?' + new URLSearchParams(tags) : ''),
+$referrer: from || '$direct', $referring_domain: from ? new URL(from).host : '$direct',
+$device_type: /iPad|Tablet/.test(ua) || (/Macintosh/.test(ua) && n.maxTouchPoints > 1) ? 'Tablet' : /Mobi|iPhone|Android/.test(ua) ? 'Mobile' : 'Desktop',
+...Object.fromEntries(tags), ...(c.test ? { test: true } : {}),
+};
+const send = (event, more) => {
+if (off || n.onLine === false) return;
+fetch(c.to, { method: 'POST', body: JSON.stringify({ api_key: c.key, event, distinct_id: id, properties: { ...base, ...more } }), keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => {});
+};
+window.siteEvent = send;
+if (document.prerendering) document.addEventListener('prerenderingchange', () => send('$pageview'), { once: true });
+else send('$pageview');
+for (const type of ['click', 'submit']) document.addEventListener(type, (e) => {
+const el = e.target.closest?.('[data-track]');
+if (el && (el.tagName === 'FORM') === (type === 'submit')) send(el.dataset.track);
+});
+})({"key":"phc_wKiSc4RYHcLmq46VWmUdiaGoZJfYGLhtRUCRTDrdFtag","to":"https://us.i.posthog.com/i/v0/e/","product":"ytspot","host":"chaitanyashahare.com","test":false});</script>
+<script>const root = document.documentElement, $ = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)];
+const film = $('#film'), starts = [0, 8.5, 18.88], picks = all('.songs button'), play = $('#play');
+if (film) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+  let running = false, seen = false, pending = null, watching = false, auto = !calm;
+  const show = (i) => { root.dataset.song = i; picks.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); };
+  const label = () => { root.dataset.film = running ? 'on' : 'off'; play.setAttribute('aria-label', running ? 'Pause the recording' : 'Play the recording'); };
+  const start = () => { running = true; label(); film.play().catch(() => { running = film.paused ? false : running; label(); }); };
+  const pause = () => { running = false; film.pause(); label(); };
+  const at = () => starts.findLastIndex((s) => film.currentTime >= s - 0.05);
+  const pick = (i) => {
+    i = (i + starts.length) % starts.length;
+    show(i);
+    pending = i;
+    auto = true;
+    if (film.readyState) { film.currentTime = starts[i] + 0.02; pending = null; } else film.load();
+    start();
+  };
+  film.addEventListener('loadedmetadata', () => { if (pending !== null) { film.currentTime = starts[pending] + 0.02; pending = null; } });
+  const watch = () => { if (pending === null && !film.seeking) show(Math.max(0, at())); watching = running; if (watching) requestAnimationFrame(watch); };
+  film.addEventListener('playing', () => { if (!watching) watch(); });
+  play.onclick = () => { auto = !running; running ? pause() : start(); };
+  picks.forEach((b, i) => (b.onclick = () => pick(i)));
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || !seen || !running) return;
+    if (e.key === 'j') pick(at() + 1);
+    if (e.key === 'k') pick(at() - 1);
+  });
+  const eye = new IntersectionObserver(([x]) => {
+    seen = x.isIntersecting;
+    if (seen && auto) start();
+    else if (!seen && running) pause();
+  }, { threshold: 0.15 });
+  label();
+  const begin = () => eye.observe(film);
+  document.readyState === 'complete' ? begin() : addEventListener('load', begin);
+}
+const caps = all('[data-key]');
+addEventListener('keydown', (e) => { if (!e.metaKey && !e.ctrlKey && !e.altKey) caps.forEach((k) => k.dataset.key === e.key.toLowerCase() && k.classList.add('down')); });
+for (const type of ['keyup', 'blur']) addEventListener(type, (e) => caps.forEach((k) => (type === 'blur' || k.dataset.key === e.key.toLowerCase()) && k.classList.remove('down')));
+const lines = all('#verse li');
+if (lines.length) {
+  let due = false;
+  const sing = () => {
+    due = false;
+    const mid = innerHeight * 0.55;
+    let now = -1;
+    lines.forEach((l, i) => { if (l.getBoundingClientRect().top < mid) now = i; });
+    lines.forEach((l, i) => (l.className = i === now ? 'now' : i < now ? 'sung' : 'next'));
+  };
+  addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(sing); } }, { passive: true });
+  addEventListener('resize', sing);
+  sing();
+}
+const said = $('#said');
+for (const b of all('[data-copy]')) b.onclick = async () => {
+  const code = document.getElementById(b.dataset.copy);
+  try { await navigator.clipboard.writeText(code.textContent); b.textContent = 'Copied'; said.textContent = 'Copied'; } catch {
+    getSelection().selectAllChildren(code); b.textContent = 'Press ⌘C';
+  }
+  setTimeout(() => { b.textContent = 'Copy'; said.textContent = ''; }, 2000);
+};
+for (const b of all('[data-send]')) b.onclick = () => {
+  const url = $('link[rel=canonical]').href, title = 'ytspot for Mac';
+  if (navigator.share) navigator.share({ title, url }).catch(() => {});
+  else location.href = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`;
+};
+$('.hero [data-track=download_click]')?.addEventListener('click', () => setTimeout(() => $('#zip').scrollIntoView(), 400));
+</script>
+</body>
+</html>
