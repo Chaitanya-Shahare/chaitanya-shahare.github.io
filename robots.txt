@@ -9,3 +9,4 @@ Sitemap: https://chaitanyashahare.com/pagemender/sitemap.xml
 Sitemap: https://chaitanyashahare.com/brass-heavens/sitemap.xml
 Sitemap: https://chaitanyashahare.com/ply/sitemap.xml
 Sitemap: https://chaitanyashahare.com/aeromouse/sitemap.xml
+Sitemap: https://chaitanyashahare.com/ytspot/sitemap.xml
